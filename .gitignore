@@ -1,0 +1,16 @@
+# Virtual environment (rebuildable from pyproject.toml — never commit)
+.venv/
+
+# Python build/cache artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+
+# Secrets
+.env
