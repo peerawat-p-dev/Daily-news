@@ -16,8 +16,8 @@ def main() -> int:
         return 1
 
     for rank, story in enumerate(stories, start=1):
-        print(f"{rank:>2}. {story['title']}  ({story['score']} pts, {story['comments']} comments)")
-        print(f"    {story['url']}")
+        print(f"{rank:>2}. {story.title}  ({story.score} pts, {story.comments} comments)")
+        print(f"    {story.url}")
 
     return 0
 
