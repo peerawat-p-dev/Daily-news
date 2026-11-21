@@ -9,22 +9,11 @@ from datetime import UTC, datetime
 import requests
 
 from digest.models import Article
+from digest.sources.base import SourceError, get_json
 
 BASE_URL = "https://hacker-news.firebaseio.com/v0"
-TIMEOUT = 10  # seconds; requests waits forever by default
 
 log = logging.getLogger(__name__)
-
-
-class SourceError(Exception):
-    """Raised when a source can't be fetched at all (not for one bad item)."""
-
-
-def _get_json(session: requests.Session, url: str):
-    """GET a URL and return parsed JSON. Raises requests.RequestException on any failure."""
-    response = session.get(url, timeout=TIMEOUT)
-    response.raise_for_status()  # turn 4xx/5xx into an exception
-    return response.json()
 
 
 def fetch_top_stories(limit: int = 10, session: requests.Session | None = None) -> list[Article]:
@@ -37,7 +26,7 @@ def fetch_top_stories(limit: int = 10, session: requests.Session | None = None) 
 
     # Hop 1: list of ~500 story IDs, best first.
     try:
-        ids = _get_json(session, f"{BASE_URL}/topstories.json")
+        ids = get_json(session, f"{BASE_URL}/topstories.json")
     except requests.RequestException as exc:
         raise SourceError(f"Could not fetch Hacker News top stories: {exc}") from exc
 
@@ -48,7 +37,7 @@ def fetch_top_stories(limit: int = 10, session: requests.Session | None = None) 
             break
 
         try:
-            item = _get_json(session, f"{BASE_URL}/item/{story_id}.json")
+            item = get_json(session, f"{BASE_URL}/item/{story_id}.json")
         except requests.RequestException as exc:
             log.warning("Skipping HN item %s: %s", story_id, exc)
             continue
