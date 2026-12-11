@@ -9,6 +9,7 @@ description = "A free, automated daily tech-news digest."
 requires-python = ">=3.12"
 dependencies = [
     "requests>=2.32",
+     "feedparser>=6.0",
 ]
 
 [project.optional-dependencies]

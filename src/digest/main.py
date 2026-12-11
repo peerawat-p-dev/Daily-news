@@ -8,16 +8,24 @@ from digest.models import Article
 from digest.sources.base import SourceError
 from digest.sources.github import fetch_trending_repos
 from digest.sources.hackernews import fetch_top_stories
+from digest.sources.rss import FEEDS, fetch_feed
 
 
 def print_section(name: str, articles: list[Article]) -> None:
     """Print a heading, then one numbered line per article."""
     print(f"\n== {name} ==")
     for rank, article in enumerate(articles, start=1):
-        extra = f"{article.score} pts"
-        if article.comments is not None:  # GitHub repos have no comments
-            extra += f", {article.comments} comments"
-        print(f"{rank:>2}. {article.title}  ({extra})")
+        # Collect only the details this article actually has.
+        parts = []
+        if article.score > 0:  # RSS articles have no score (always 0)
+            parts.append(f"{article.score} pts")
+        if article.comments is not None:  # GitHub repos and RSS have no comments
+            parts.append(f"{article.comments} comments")
+
+        line = f"{rank:>2}. {article.title}"
+        if parts:  # an empty list counts as False -> no "()" for RSS
+            line += f"  ({', '.join(parts)})"
+        print(line)
         print(f"    {article.url}")
 
 
@@ -41,11 +49,21 @@ def main() -> int:
     except SourceError as exc:
         print(f"Warning: {exc}", file=sys.stderr)
 
+    # --- RSS ---
+    # One try/except PER FEED: one blocked site shouldn't drop the other feeds.
+    rss = []
+    for url in FEEDS:
+        try:
+            rss.extend(fetch_feed(url, limit=5))
+        except SourceError as exc:
+            print(f"Warning: {exc}", file=sys.stderr)
+
     print_section("Hacker News", hn)
     print_section("GitHub", gh)
+    print_section("RSS", rss)
 
     # Fail only if EVERY source failed (an empty list counts as False).
-    if not hn and not gh:
+    if not hn and not gh and not rss:
         return 1
     return 0
 
