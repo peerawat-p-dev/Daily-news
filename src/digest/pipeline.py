@@ -1,0 +1,73 @@
+"""Turn the raw articles from every source into one clean daily list.
+
+Step 1: normalize URLs, so the same link written two ways matches.
+Step 2: dedupe, so a story found by two sources appears only once.
+"""
+
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+
+from digest.models import Article
+
+# Query parameters that only track where a click came from. They never change the page.
+TRACKING_PARAMS = {"fbclid", "gclid", "igshid", "mc_cid", "mc_eid", "ref"}
+
+
+def _is_tracking(name: str) -> bool:
+    """True for utm_source, utm_medium, ... and everything in TRACKING_PARAMS."""
+    name = name.lower()
+    return name.startswith("utm_") or name in TRACKING_PARAMS
+
+
+def normalize_url(url: str) -> str:
+    """Return a standard form of `url`, used only to COMPARE links.
+
+    Keep showing readers the original article.url: a few sites only work
+    with "www." or a trailing slash, so the normalized form might not open.
+    """
+    try:
+        parts = urlsplit(url.strip())
+        port = parts.port  # raises ValueError if the port isn't a valid number
+    except ValueError:
+        return url  # broken URL: leave it alone rather than crash the whole digest
+
+    # .hostname is already lowercase, and is None when the URL has no host.
+    host = (parts.hostname or "").removeprefix("www.")
+    if port not in (None, 80, 443):  # 80 and 443 are the defaults, so they add nothing
+        host = f"{host}:{port}"
+
+    # Only the host ignores upper/lower case. Paths can be case-sensitive, so keep them.
+    path = parts.path.rstrip("/")
+
+    # Split "a=1&b=2" into pairs, drop the tracking ones, and sort so order doesn't matter.
+    pairs = parse_qsl(parts.query, keep_blank_values=True)
+    query = urlencode(sorted((k, v) for k, v in pairs if not _is_tracking(k)))
+
+    # http and https count as the same page. The last "" drops the #fragment.
+    scheme = "https" if parts.scheme in ("http", "https") else parts.scheme
+    return urlunsplit((scheme, host, path, query, ""))
+
+
+def _detail_count(article: Article) -> int:
+    """Count how many optional details this article has (0 to 5)."""
+    details = [
+        article.score > 0,
+        article.author is not None,
+        article.comments is not None,
+        article.published is not None,
+        article.discussion_url is not None,
+    ]
+    return sum(details)  # True counts as 1, False as 0
+
+
+def dedupe(articles: list[Article]) -> list[Article]:
+    """Keep one article per page: the one with the most details.
+
+    On a tie, the first one wins. The order of the list is kept.
+    """
+    best: dict[str, Article] = {}  # normalized URL -> best article seen so far
+    for article in articles:
+        key = normalize_url(article.url)
+        # ">" and not ">=", so a tie keeps the article we already have.
+        if key not in best or _detail_count(article) > _detail_count(best[key]):
+            best[key] = article
+    return list(best.values())

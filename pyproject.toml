@@ -32,3 +32,6 @@ target-version = "py312"
 [tool.ruff.lint]
 # E/F = pycodestyle + pyflakes, I = import sorting, UP = modern syntax, B = common bugs
 select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
