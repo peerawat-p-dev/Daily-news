@@ -2,14 +2,20 @@
 
 Step 1: normalize URLs, so the same link written two ways matches.
 Step 2: dedupe, so a story found by two sources appears only once.
+Step 3: rank, so the best of every source is near the top.
 """
 
+from datetime import UTC, datetime
+from itertools import zip_longest
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from digest.models import Article
 
 # Query parameters that only track where a click came from. They never change the page.
 TRACKING_PARAMS = {"fbclid", "gclid", "igshid", "mc_cid", "mc_eid", "ref"}
+
+# Stands in for a missing date when sorting, so undated articles count as the oldest.
+OLDEST = datetime.min.replace(tzinfo=UTC)
 
 
 def _is_tracking(name: str) -> bool:
@@ -71,3 +77,27 @@ def dedupe(articles: list[Article]) -> list[Article]:
         if key not in best or _detail_count(article) > _detail_count(best[key]):
             best[key] = article
     return list(best.values())
+
+
+def _rank_key(article: Article) -> tuple[int, datetime]:
+    """What to sort by: score first, then date (which decides when scores are equal)."""
+    return (article.score, article.published or OLDEST)
+
+
+def rank(articles: list[Article]) -> list[Article]:
+    """Sort each source on its own, then take turns: best of each, second best of each, ...
+
+    Scores are only compared inside one source, because GitHub stars and HN
+    points aren't the same unit. RSS has no scores, so it ends up newest first.
+    Sources take turns in the order they first appear in `articles`.
+    """
+    by_source: dict[str, list[Article]] = {}  # "rss" -> every RSS article, and so on
+    for article in articles:
+        by_source.setdefault(article.source, []).append(article)
+
+    for group in by_source.values():
+        group.sort(key=_rank_key, reverse=True)  # reverse: highest score / newest first
+
+    # Each round holds one article per source, or None for a source that has run out.
+    rounds = zip_longest(*by_source.values())
+    return [article for one_round in rounds for article in one_round if article is not None]
