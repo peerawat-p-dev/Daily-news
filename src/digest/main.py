@@ -5,6 +5,7 @@ import os
 import sys
 from datetime import UTC, datetime
 
+from digest.images import add_images
 from digest.models import Article
 from digest.pipeline import dedupe, rank, save
 from digest.render import build_site
@@ -72,6 +73,7 @@ def main() -> int:
     # --- Pipeline: merge -> remove duplicates -> rank -> save ---
     # The order matters: dedupe first, so the same story can't take two places in the ranking.
     articles = rank(dedupe(hn + gh + rss))
+    articles = add_images(articles)  # downloads pages in parallel, so it takes a few seconds
     # Use the UTC date, so the file name is the same on your PC and on GitHub's servers.
     today = datetime.now(UTC).date()
     path = save(articles, today)

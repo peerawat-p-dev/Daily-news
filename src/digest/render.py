@@ -17,7 +17,9 @@ TEMPLATES_DIR = PROJECT_DIR / "templates"
 STATIC_DIR = PROJECT_DIR / "static"
 
 # How each source is shown to readers.
-SOURCE_NAMES = {"hackernews": "Hacker News", "github": "GitHub", "rss": "RSS"}
+SOURCE_NAMES = {"hackernews": "Hacker News", "github": "GitHub", "rss": "From the Web"}
+
+TOP_COUNT = 4  # the lead story + 3 more at the top of the page; the rest go into sections
 
 Day = tuple[date, list[Article]]  # a type alias: one day and its articles, as load() returns
 
@@ -48,9 +50,37 @@ def render_day(
     newer: date | None = None,
     older: date | None = None,
 ) -> str:
-    """Return the HTML page for one day. newer/older are the days to link to, if any."""
+    """Return the HTML page for one day. newer/older are the days to link to, if any.
+
+    Like a newspaper front page: the best story big, the next 3 beside it,
+    then one section per source for everything else.
+    """
+    top = articles[:TOP_COUNT]
     template = env.get_template("day.html")
-    return template.render(day=day, articles=articles, newer=newer, older=older, active="today")
+    return template.render(
+        day=day,
+        articles=articles,
+        lead=top[0] if top else None,
+        top_stories=top[1:],
+        sections=_sections(articles[TOP_COUNT:]),
+        newer=newer,
+        older=older,
+        active="today",
+    )
+
+
+def _sections(articles: list[Article]) -> list[tuple[str, str, list[Article]]]:
+    """Group articles by source as (source, title, articles), keeping the ranked order."""
+    sections = []
+    for source, title in SOURCE_NAMES.items():
+        items = [article for article in articles if article.source == source]
+        if items:  # no empty sections
+            sections.append((source, title, items))
+    # A source we don't know a name for yet still gets shown, never silently dropped.
+    others = [article for article in articles if article.source not in SOURCE_NAMES]
+    if others:
+        sections.append(("more", "More", others))
+    return sections
 
 
 def render_archive(days: list[Day]) -> str:

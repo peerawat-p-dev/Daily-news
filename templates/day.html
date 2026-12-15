@@ -1,54 +1,67 @@
 {% extends "base.html" %}
+{% import "_macros.html" as m %}
 
-{% block title %}Tech Digest · {{ day.strftime("%d %b %Y") }}{% endblock %}
+{% block title %}Tech Digest · {{ day.strftime("%d %B %Y") }}{% endblock %}
+
+{% block dateline %}{{ day.strftime("%A, %d %B %Y") }}{% endblock %}
+
+{% block section_links %}
+{% for source, title, items in sections %}
+      <a href="#{{ source }}">{{ title }}</a>
+{% endfor %}
+{% endblock %}
 
 {% block content %}
-{% set sources = articles | map(attribute="source") | unique | list %}
-    <section class="hero">
-      <p class="eyebrow">Daily briefing</p>
-      <h2>{{ day.strftime("%A, %d %B %Y") }}</h2>
-      <p class="summary">{{ articles | length }} {{ "story" if articles | length == 1 else "stories" }} from {{ sources | length }} {{ "source" if sources | length == 1 else "sources" }}</p>
-{% if sources %}
-      <ul class="chips">
-{% for source in sources %}
-        <li class="chip source-{{ source }}">{{ source_names.get(source, source) }} <span>{{ articles | selectattr("source", "equalto", source) | list | length }}</span></li>
+    <h1 class="sr-only">Top technology news for {{ day.strftime("%d %B %Y") }}</h1>
+
+{% if lead %}
+    {# The front: one big lead story, with the next stories in a column beside it. #}
+    <section class="front" aria-label="Top stories">
+      <article class="lead">
+        {{ m.media(lead, eager=true) }}
+        {{ m.story_text(lead, level=2) }}
+      </article>
+
+{% if top_stories %}
+      <div class="rail">
+        <h2 class="rail-title">Also making news</h2>
+{% for article in top_stories %}
+        <article class="rail-item">
+          <div>
+            {{ m.story_text(article, level=3, deck=false) }}
+          </div>
+          {{ m.media(article) }}
+        </article>
 {% endfor %}
-      </ul>
+      </div>
 {% endif %}
     </section>
-
-{% if articles %}
-    <ol class="articles">
-{% for article in articles %}
-      <li class="card source-{{ article.source }}">
-        <span class="rank">{{ "%02d" | format(loop.index) }}</span>
-        <div>
-          <h3><a href="{{ article.url }}">{{ article.title }}</a></h3>
-          <div class="meta">
-            <span class="badge">{{ source_names.get(article.source, article.source) }}</span>
-            <span>{{ article.url | domain }}</span>
-{% if article.score %}
-            <span>{{ "{:,}".format(article.score) }} {{ "stars" if article.source == "github" else "points" }}</span>
-{% endif %}
-{% if article.discussion_url %}
-            <a href="{{ article.discussion_url }}">{{ "{:,}".format(article.comments or 0) }} comments</a>
-{% endif %}
-          </div>
-        </div>
-      </li>
-{% endfor %}
-    </ol>
 {% else %}
     <p class="empty">No articles for this day.</p>
 {% endif %}
 
+{# The rest, grouped by source, like the sections of a newspaper. #}
+{% for source, title, items in sections %}
+    <section class="section" id="{{ source }}">
+      <h2 class="section-title source-{{ source }}">{{ title }}</h2>
+      <div class="grid">
+{% for article in items %}
+        <article class="card">
+          {{ m.media(article) }}
+          {{ m.story_text(article) }}
+        </article>
+{% endfor %}
+      </div>
+    </section>
+{% endfor %}
+
 {% if newer or older %}
     <nav class="pager" aria-label="Other days">
 {% if older %}
-      <a href="{{ older.isoformat() }}.html">← {{ older.strftime("%d %b") }}</a>
+      <a href="{{ older.isoformat() }}.html"><small>Previous day</small>← {{ older.strftime("%A, %d %B") }}</a>
 {% endif %}
 {% if newer %}
-      <a class="newer" href="{{ newer.isoformat() }}.html">{{ newer.strftime("%d %b") }} →</a>
+      <a class="newer" href="{{ newer.isoformat() }}.html"><small>Next day</small>{{ newer.strftime("%A, %d %B") }} →</a>
 {% endif %}
     </nav>
 {% endif %}

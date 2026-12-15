@@ -132,3 +132,39 @@ def test_build_site_with_no_data_still_makes_a_front_page(tmp_path):
     assert "Nothing collected yet." in (tmp_path / "site" / "index.html").read_text(
         encoding="utf-8"
     )
+
+
+# ---------- the newspaper layout ----------
+
+
+def story(n, source="rss", **extra):
+    return Article(title=f"story-{n}", url=f"https://example.com/{n}", source=source, **extra)
+
+
+def test_first_story_is_the_lead_and_the_rest_go_into_source_sections():
+    articles = [story(1), story(2), story(3), story(4), story(5, "hackernews"), story(6, "github")]
+    html = render_day(DAY, articles)
+
+    assert html.index("story-1") < html.index("Also making news") < html.index("story-2")
+    assert '<section class="section" id="hackernews">' in html
+    assert '<section class="section" id="github">' in html
+    assert 'id="rss"' not in html  # all 4 RSS stories are at the top, so no empty section
+    assert html.index('id="hackernews"') < html.index("story-5")
+
+
+def test_a_story_with_a_picture_shows_it():
+    html = render_day(DAY, [story(1, image_url="https://cdn.example.com/p.jpg")])
+    assert '<img src="https://cdn.example.com/p.jpg"' in html
+
+
+def test_a_story_without_a_picture_shows_its_site_name_instead():
+    html = render_day(DAY, [story(1)])
+    assert "<img" not in html
+    assert '<span class="media-fallback">example.com</span>' in html
+
+
+def test_github_title_is_split_into_name_and_description():
+    repo = Article(title="owner/repo: Does a thing", url="https://github.com/o/r", source="github")
+    html = render_day(DAY, [repo])
+    assert '<a href="https://github.com/o/r">owner/repo</a>' in html
+    assert '<p class="deck">Does a thing</p>' in html

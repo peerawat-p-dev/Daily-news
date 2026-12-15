@@ -153,6 +153,7 @@ def test_save_writes_the_articles_to_a_file_named_after_the_day(tmp_path):
                 "comments": None,
                 "published": "2026-12-14T08:30:00+00:00",
                 "discussion_url": None,
+                "image_url": None,
             }
         ],
     }

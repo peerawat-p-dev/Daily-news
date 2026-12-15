@@ -3,7 +3,9 @@
 feedparser docs: https://feedparser.readthedocs.io/
 """
 
+import re
 from datetime import UTC, datetime
+from html import unescape
 
 import feedparser
 import requests
@@ -19,6 +21,28 @@ FEEDS = [
 
 # Some sites (e.g. The Verge) block the default "python-requests/x.y" User-Agent with 403.
 HEADERS = {"User-Agent": "tech-digest/0.1"}
+
+# Finds the src of an <img> tag: <img ... src="THIS" ...>
+IMG_SRC = re.compile(r'<img[^>]+src="([^"]+)"', re.IGNORECASE)
+
+
+def _entry_image(entry) -> str | None:
+    """Return the entry's picture, or None. Feeds put pictures in different places."""
+    # 1. <media:content> / <media:thumbnail> tags (Ars Technica uses these). content first:
+    #    it's usually the bigger picture.
+    for item in entry.get("media_content", []) + entry.get("media_thumbnail", []):
+        is_image = item.get("medium") == "image" or item.get("type", "image").startswith("image")
+        if item.get("url") and is_image:
+            return item["url"]
+
+    # 2. The first <img> inside the article's HTML (The Verge does this).
+    html = "".join(part.get("value", "") for part in entry.get("content", []))
+    html += entry.get("summary", "")
+    match = IMG_SRC.search(html)
+    if match:
+        # unescape turns "&#038;" back into "&" (HTML hides some characters this way).
+        return unescape(match.group(1))
+    return None
 
 
 def _parse_date(entry) -> datetime | None:
@@ -67,6 +91,7 @@ def fetch_feed(
                 # score: left at 0 — RSS feeds have no points/stars.
                 author=entry.get("author"),  # None if the feed doesn't say
                 published=_parse_date(entry),
+                image_url=_entry_image(entry),
             )
         )
 

@@ -2,26 +2,34 @@
 
 {% block title %}Archive · Tech Digest{% endblock %}
 
+{% block dateline %}Archive{% endblock %}
+
 {% block content %}
-    <section class="hero">
-      <p class="eyebrow">Archive</p>
-      <h2>Every past day</h2>
-      <p class="summary">{{ day_count }} {{ "day" if day_count == 1 else "days" }} collected so far</p>
-    </section>
+    <header class="page-head">
+      <h1>Archive</h1>
+      <p>{{ day_count }} {{ "day" if day_count == 1 else "days" }} of tech news, newest first.</p>
+    </header>
 
 {% for month, month_days in months %}
-    <h3 class="month">{{ month }}</h3>
-    <ul class="days">
+    <section class="section">
+      <h2 class="section-title">{{ month }}</h2>
+      <ul class="archive-list">
 {% for day, articles in month_days %}
-      <li>
-        <a href="{{ day.isoformat() }}.html">
-          <span class="day-num">{{ day.day }}</span>
-          <span class="day-info"><strong>{{ day.strftime("%A") }}</strong> <span>{{ articles | length }} stories</span></span>
-          <span class="day-top">{{ articles[0].title if articles else "No articles" }}</span>
-        </a>
-      </li>
+        <li>
+          <a class="archive-item" href="{{ day.isoformat() }}.html">
+            <time class="archive-date" datetime="{{ day.isoformat() }}"><strong>{{ day.day }}</strong>{{ day.strftime("%a") }}</time>
+            <span class="archive-text">
+              <span class="archive-headline">{{ articles[0].title if articles else "No articles" }}</span>
+              <span class="archive-count">{{ articles | length }} stories</span>
+            </span>
+{% if articles and articles[0].image_url %}
+            <img src="{{ articles[0].image_url }}" alt="" loading="lazy" referrerpolicy="no-referrer">
+{% endif %}
+          </a>
+        </li>
 {% endfor %}
-    </ul>
+      </ul>
+    </section>
 {% else %}
     <p class="empty">Nothing collected yet.</p>
 {% endfor %}

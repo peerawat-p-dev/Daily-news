@@ -1,0 +1,39 @@
+{# Reusable pieces of HTML. A macro is like a Python function that returns HTML. #}
+
+{# The story's picture. The domain name sits behind it, so if the picture fails
+   to load (or there is none), readers see a tidy placeholder instead of a broken icon. #}
+{% macro media(article, eager=false) %}
+<a class="media source-{{ article.source }}" href="{{ article.url }}" tabindex="-1" aria-hidden="true">
+  <span class="media-fallback">{{ article.url | domain }}</span>
+{% if article.image_url %}
+  <img src="{{ article.image_url }}" alt=""{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} referrerpolicy="no-referrer">
+{% endif %}
+</a>
+{% endmacro %}
+
+{# Source label, headline, optional description, and the small details line. #}
+{% macro story_text(article, level=3, deck=true) %}
+{# GitHub titles look like "owner/repo: description". Split them like a headline + deck. #}
+{% if article.source == "github" and ": " in article.title %}
+{% set name, _, description = article.title.partition(": ") %}
+{% else %}
+{% set name, description = article.title, "" %}
+{% endif %}
+<span class="kicker source-{{ article.source }}">{{ source_names.get(article.source, article.source) }}</span>
+<h{{ level }} class="headline"><a href="{{ article.url }}">{{ name }}</a></h{{ level }}>
+{% if deck and description %}
+<p class="deck">{{ description }}</p>
+{% endif %}
+<div class="meta">
+{% if article.author and article.source != "github" %}
+  <span>By {{ article.author }}</span>
+{% endif %}
+  <span>{{ article.url | domain }}</span>
+{% if article.score %}
+  <span>{{ "{:,}".format(article.score) }} {{ "stars" if article.source == "github" else "points" }}</span>
+{% endif %}
+{% if article.discussion_url %}
+  <a href="{{ article.discussion_url }}">{{ "{:,}".format(article.comments or 0) }} comments</a>
+{% endif %}
+</div>
+{% endmacro %}
