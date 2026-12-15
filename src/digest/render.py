@@ -134,3 +134,8 @@ def build_site(data_dir: Path = Path("data"), site_dir: Path = Path("site")) -> 
 
     shutil.copyfile(STATIC_DIR / "style.css", site_dir / "style.css")
     return site_dir / "index.html"
+
+
+if __name__ == "__main__":
+    # `python -m digest.render` rebuilds the site from data/ without fetching any news.
+    print(f"Built the website: open {build_site().resolve()}")
