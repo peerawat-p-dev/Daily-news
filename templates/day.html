@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Tech Digest · {{ day.isoformat() }}{% endblock %}
+
+{% block content %}
+    <h2>{{ day.strftime("%A, %d %B %Y") }}</h2>
+
+{% if articles %}
+    <ol class="articles">
+{% for article in articles %}
+      <li>
+        <a href="{{ article.url }}">{{ article.title }}</a>
+        <div class="meta">
+          {{ article.source }}
+{% if article.score %}
+          · {{ article.score }} {{ "stars" if article.source == "github" else "points" }}
+{% endif %}
+{% if article.discussion_url %}
+          · <a href="{{ article.discussion_url }}">{{ article.comments or 0 }} comments</a>
+{% endif %}
+        </div>
+      </li>
+{% endfor %}
+    </ol>
+{% else %}
+    <p>No articles for this day.</p>
+{% endif %}
+{% endblock %}

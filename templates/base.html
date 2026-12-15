@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Tech Digest{% endblock %}</title>
+</head>
+<body>
+  <header>
+    <h1><a href="index.html">Tech Digest</a></h1>
+  </header>
+
+  <main>
+{% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <p>Collected automatically from Hacker News, GitHub and RSS feeds.</p>
+  </footer>
+</body>
+</html>
