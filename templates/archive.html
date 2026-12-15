@@ -2,20 +2,21 @@
 
 {% block title %}Archive · Tech Digest{% endblock %}
 
-{% block dateline %}Archive{% endblock %}
-
 {% block content %}
     <header class="page-head">
-      <h1>Archive</h1>
-      <p>{{ day_count }} {{ "day" if day_count == 1 else "days" }} of tech news, newest first.</p>
+      <p class="eyebrow rise" style="--i: 0">Archive</p>
+      <h1 class="rise" style="--i: 1">Every day so far</h1>
+      <p class="intro rise" style="--i: 2">{{ day_count }} {{ "day" if day_count == 1 else "days" }} of tech news, newest first. Pick a day to read it.</p>
     </header>
 
 {% for month, month_days in months %}
     <section class="section">
-      <h2 class="section-title">{{ month }}</h2>
+      <header class="section-head reveal">
+        <h2>{{ month }}</h2>
+      </header>
       <ul class="archive-list">
 {% for day, articles in month_days %}
-        <li>
+        <li class="reveal">
           <a class="archive-item" href="{{ day.isoformat() }}.html">
             <time class="archive-date" datetime="{{ day.isoformat() }}"><strong>{{ day.day }}</strong>{{ day.strftime("%a") }}</time>
             <span class="archive-text">

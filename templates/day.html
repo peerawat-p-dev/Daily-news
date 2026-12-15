@@ -3,30 +3,32 @@
 
 {% block title %}Tech Digest · {{ day.strftime("%d %B %Y") }}{% endblock %}
 
-{% block dateline %}{{ day.strftime("%A, %d %B %Y") }}{% endblock %}
-
 {% block section_links %}
 {% for source, title, items in sections %}
-      <a href="#{{ source }}">{{ title }}</a>
+        <a href="#{{ source }}">{{ title }}</a>
 {% endfor %}
 {% endblock %}
 
 {% block content %}
-    <h1 class="sr-only">Top technology news for {{ day.strftime("%d %B %Y") }}</h1>
+    {# "rise" fades each piece up as the page opens; --i sets the order (0 first). #}
+    <header class="page-head">
+      <p class="eyebrow rise" style="--i: 0">Today in tech</p>
+      <h1 class="rise" style="--i: 1">{{ day.strftime("%A, %d %B %Y") }}</h1>
+      <p class="intro rise" style="--i: 2">{{ articles | length }} {{ "story" if articles | length == 1 else "stories" }} people are talking about, picked from Hacker News, GitHub and tech news sites.</p>
+    </header>
 
 {% if lead %}
-    {# The front: one big lead story, with the next stories in a column beside it. #}
     <section class="front" aria-label="Top stories">
-      <article class="lead">
+      <article class="lead rise" style="--i: 3">
         {{ m.media(lead, eager=true) }}
         {{ m.story_text(lead, level=2) }}
       </article>
 
 {% if top_stories %}
       <div class="rail">
-        <h2 class="rail-title">Also making news</h2>
+        <h2 class="rail-title rise" style="--i: 3">More top stories</h2>
 {% for article in top_stories %}
-        <article class="rail-item">
+        <article class="rail-item rise" style="--i: {{ loop.index + 3 }}">
           <div>
             {{ m.story_text(article, level=3, deck=false) }}
           </div>
@@ -40,15 +42,20 @@
     <p class="empty">No articles for this day.</p>
 {% endif %}
 
-{# The rest, grouped by source, like the sections of a newspaper. #}
+{# The rest, one section per source. "reveal" fades each piece in as you scroll to it. #}
 {% for source, title, items in sections %}
     <section class="section" id="{{ source }}">
-      <h2 class="section-title source-{{ source }}">{{ title }}</h2>
+      <header class="section-head reveal">
+        <h2>{{ title }}</h2>
+{% if section_notes[source] %}
+        <p>{{ section_notes[source] }}</p>
+{% endif %}
+      </header>
       <div class="grid">
 {% for article in items %}
-        <article class="card">
+        <article class="card reveal">
           {{ m.media(article) }}
-          {{ m.story_text(article) }}
+          {{ m.story_text(article, label=false) }}
         </article>
 {% endfor %}
       </div>

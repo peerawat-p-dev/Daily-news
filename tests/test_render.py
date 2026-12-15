@@ -145,7 +145,7 @@ def test_first_story_is_the_lead_and_the_rest_go_into_source_sections():
     articles = [story(1), story(2), story(3), story(4), story(5, "hackernews"), story(6, "github")]
     html = render_day(DAY, articles)
 
-    assert html.index("story-1") < html.index("Also making news") < html.index("story-2")
+    assert html.index("story-1") < html.index("More top stories") < html.index("story-2")
     assert '<section class="section" id="hackernews">' in html
     assert '<section class="section" id="github">' in html
     assert 'id="rss"' not in html  # all 4 RSS stories are at the top, so no empty section
@@ -168,3 +168,9 @@ def test_github_title_is_split_into_name_and_description():
     html = render_day(DAY, [repo])
     assert '<a href="https://github.com/o/r">owner/repo</a>' in html
     assert '<p class="deck">Does a thing</p>' in html
+
+
+def test_each_section_explains_itself_in_one_sentence():
+    articles = [story(1), story(2), story(3), story(4), story(5, "hackernews")]
+    html = render_day(DAY, articles)
+    assert "What programmers are reading and voting for today." in html

@@ -1,41 +1,45 @@
-/* Tech Digest: a newspaper-style layout. One stylesheet, no framework, no web fonts. */
+/* Tech Digest: a calm, minimal news layout. One stylesheet, no JavaScript, no web fonts.
+   Sections: 1 settings · 2 base · 3 header · 4 page heading · 5 story pieces · 6 top stories
+             7 sections · 8 archive · 9 pager and footer · 10 smaller screens · 11 animation */
 
-/* ---------- Colors, fonts and sizes, in one place ---------- */
+/* ===== 1. Settings: every color and font lives here ===== */
 :root {
   color-scheme: light dark;
   --bg: #ffffff;
-  --text: #121212;
-  --muted: #5f5f5f;
-  --rule: #e2e2e2; /* thin dividing lines */
-  --rule-strong: #121212; /* thick lines above section titles */
-  --placeholder: #f2f2f0;
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --line: #e8e8ed;
+  --soft: #f5f5f7; /* picture placeholders */
+  --accent: #0066cc;
 
-  /* One color per source, used for the small labels above headlines. */
-  --hn: #c2410c;
-  --github: #6d28d9;
-  --rss: #1d4ed8;
+  /* A small colored dot per source. Color is a hint only, never the only clue. */
+  --hn: #e8590c;
+  --github: #7048e8;
+  --rss: #1c7ed6;
 
-  /* Serif for headlines (like a newspaper), sans-serif for small details. */
-  --serif: "Iowan Old Style", Charter, "Sitka Text", Cambria, Georgia, "Noto Serif Thai", serif;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
+  --font: "Segoe UI Variable Text", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Noto Sans Thai", sans-serif;
+  --font-display: "Segoe UI Variable Display", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Noto Sans Thai", sans-serif;
+  --radius: 12px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1); /* starts fast, ends softly */
 }
 
-/* Dark mode follows the reader's system setting. Only the variables change. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #121314;
-    --text: #ececec;
-    --muted: #a3a3a3;
-    --rule: #2c2d30;
-    --rule-strong: #ececec;
-    --placeholder: #1d1e21;
-    --hn: #fb923c;
-    --github: #a78bfa;
-    --rss: #60a5fa;
+    --bg: #101012;
+    --text: #f5f5f7;
+    --muted: #a1a1a6;
+    --line: #26262a;
+    --soft: #1c1c1f;
+    --accent: #4da3ff;
+    --hn: #ff922b;
+    --github: #9775fa;
+    --rss: #4dabf7;
   }
 }
 
-/* ---------- Base ---------- */
+/* ===== 2. Base ===== */
 *,
 *::before,
 *::after {
@@ -46,18 +50,21 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--sans);
-  line-height: 1.5;
+  font-family: var(--font);
+  font-size: 1.0625rem; /* 17px: a little larger than default, easier to read */
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 
 a {
   color: inherit;
+  text-decoration: none;
 }
 
 a:focus-visible {
-  outline: 2px solid var(--rss);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
+  border-radius: 4px;
 }
 
 img {
@@ -65,129 +72,181 @@ img {
   max-width: 100%;
 }
 
-/* Centered column, 1200px at most, with space on the sides on small screens. */
 .container {
-  width: min(100% - 2.5rem, 1200px);
+  width: min(100% - 3rem, 1140px);
   margin-inline: auto;
 }
 
-/* Hidden on screen but read by screen readers (for blind readers). */
-.sr-only {
+/* Hidden until someone presses Tab: lets keyboard users jump past the menu. */
+.skip-link {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--bg);
 }
 
-/* ---------- Top bar, masthead and navigation ---------- */
-.topbar {
-  border-bottom: 1px solid var(--rule);
-  color: var(--muted);
-  font-size: 0.8rem;
+.skip-link:focus {
+  top: 1rem;
 }
 
-.topbar-inner {
+.progress {
+  display: none; /* shown only where the browser can animate it (section 11) */
+}
+
+/* ===== 3. Header: logo on the left, menu on the right ===== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: saturate(180%) blur(16px); /* frosted glass over the page */
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+}
+
+.header-inner {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  padding: 0.5rem 0;
-}
-
-.masthead {
-  padding: 1.75rem 0 1.25rem;
-  text-align: center;
+  gap: 2rem;
+  height: 60px;
 }
 
 .wordmark {
-  font-family: var(--serif);
-  font-size: clamp(2.25rem, 6vw, 3.5rem); /* grows with the screen, within limits */
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
   font-weight: 700;
   letter-spacing: -0.02em;
-  line-height: 1;
-  text-decoration: none;
-}
-
-.tagline {
-  margin: 0.6rem 0 0;
-  color: var(--muted);
-  font-family: var(--serif);
-  font-style: italic;
-}
-
-.site-nav {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  border-top: 1px solid var(--rule-strong);
-  border-bottom: 1px solid var(--rule);
-  background: var(--bg);
-}
-
-.nav-inner {
-  display: flex;
-  justify-content: center;
-  gap: 2rem;
-  overflow-x: auto; /* on phones, swipe sideways instead of wrapping */
   white-space: nowrap;
 }
 
+.wordmark-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--text);
+}
+
+.site-nav {
+  display: flex;
+  gap: 1.75rem;
+  overflow-x: auto; /* phones: swipe sideways */
+  scrollbar-width: none;
+}
+
 .site-nav a {
-  padding: 0.75rem 0;
-  border-bottom: 3px solid transparent;
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-decoration: none;
-  text-transform: uppercase;
+  position: relative;
+  padding: 0.35rem 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 .site-nav a:hover,
 .site-nav a[aria-current="page"] {
-  border-bottom-color: var(--text);
+  color: var(--text);
 }
 
-/* ---------- Pieces every story uses ---------- */
+/* The line under a menu item (it slides in, see section 11). */
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -2px;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+}
 
-/* Each element with a source-* class gets that source's color as --source-color. */
+.site-nav a:hover::after,
+.site-nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* ===== 4. Page heading ===== */
+.page-head {
+  max-width: 44rem;
+  padding: 3.5rem 0 2.5rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.page-head h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 5vw, 3.25rem); /* grows with the screen, within limits */
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.intro {
+  margin: 0.9rem 0 0;
+  color: var(--muted);
+  font-size: 1.15rem;
+}
+
+/* ===== 5. Pieces every story uses ===== */
 .source-hackernews {
-  --source-color: var(--hn);
+  --dot: var(--hn);
 }
 .source-github {
-  --source-color: var(--github);
+  --dot: var(--github);
 }
 .source-rss {
-  --source-color: var(--rss);
+  --dot: var(--rss);
 }
 
-.kicker {
-  display: block;
-  margin-bottom: 0.35rem;
-  color: var(--source-color, var(--muted));
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.4rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.label::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dot, var(--muted));
 }
 
 .headline {
   margin: 0;
-  font-family: var(--serif);
+  font-family: var(--font-display);
   font-size: 1.2rem;
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.005em;
-  overflow-wrap: anywhere; /* long words like repo names can't break the layout */
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+  overflow-wrap: anywhere; /* long repo names can't break the layout */
 }
 
+/* The underline is a thin background line; it grows on hover (section 11). */
 .headline a {
-  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
 }
 
 .headline a:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  background-size: 100% 1px;
 }
 
 .deck {
@@ -195,44 +254,37 @@ img {
   margin: 0.4rem 0 0;
   overflow: hidden;
   color: var(--muted);
-  font-family: var(--serif);
   font-size: 0.98rem;
-  line-height: 1.45;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3; /* at most 3 lines, then "..." */
+  -webkit-line-clamp: 2; /* at most 2 lines, then "..." */
 }
 
 .meta {
-  margin-top: 0.5rem;
+  margin: 0.5rem 0 0;
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
 }
 
-/* A dot between details: "By pg · example.com · 300 points" */
+/* A dot between details: "example.com · 300 points · 40 comments" */
 .meta > * + *::before {
   content: "·";
   display: inline-block; /* so the dot is never underlined with a link */
   margin: 0 0.45rem;
 }
 
-.meta a {
-  text-decoration: none;
-}
-
 .meta a:hover {
-  color: var(--text);
-  text-decoration: underline;
+  color: var(--accent);
 }
 
-/* The picture box: a fixed shape, with the domain name behind the picture. */
+/* The picture box: fixed shape, the site name waiting behind the picture. */
 .media {
   position: relative;
   display: block;
   aspect-ratio: 16 / 9;
-  margin-bottom: 0.85rem;
+  margin-bottom: 1rem;
   overflow: hidden;
-  border-radius: 3px;
-  background: color-mix(in srgb, var(--source-color, var(--muted)) 10%, var(--placeholder));
+  border-radius: var(--radius);
+  background: var(--soft);
 }
 
 .media-fallback {
@@ -241,10 +293,9 @@ img {
   display: grid;
   place-items: center;
   padding: 1rem;
-  color: var(--source-color, var(--muted));
-  font-family: var(--serif);
-  font-size: 1.1rem;
-  font-style: italic;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
   text-align: center;
 }
 
@@ -254,56 +305,39 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover; /* fill the box, cropping the edges instead of stretching */
-  transition: transform 0.4s ease;
 }
 
-.media:hover img {
-  transform: scale(1.03);
-}
-
-/* ---------- The front: lead story + "Also making news" ---------- */
+/* ===== 6. Top stories: one big story, three smaller ones beside it ===== */
 .front {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  gap: 2.5rem;
-  padding: 2rem 0 2.5rem;
-  border-bottom: 1px solid var(--rule);
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  gap: 3.5rem;
+  padding-bottom: 3.5rem;
 }
 
 .lead .headline {
-  font-size: clamp(1.75rem, 3.2vw, 2.4rem);
-  line-height: 1.12;
-  letter-spacing: -0.015em;
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
 }
 
 .lead .deck {
-  font-size: 1.15rem;
-  -webkit-line-clamp: 4;
-}
-
-.lead .meta {
-  font-size: 0.85rem;
-}
-
-.rail {
-  padding-left: 2.5rem;
-  border-left: 1px solid var(--rule);
+  font-size: 1.1rem;
 }
 
 .rail-title {
-  margin: 0 0 0.25rem;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
 .rail-item {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 104px;
-  gap: 1rem;
-  padding: 1.1rem 0;
-  border-bottom: 1px solid var(--rule);
+  grid-template-columns: minmax(0, 1fr) 96px;
+  gap: 1.1rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--line);
 }
 
 .rail-item:last-child {
@@ -317,109 +351,53 @@ img {
 .rail-item .media {
   aspect-ratio: 1;
   margin: 0;
+  border-radius: 10px;
 }
 
-/* GitHub's preview cards are wide (2:1) and full of text: show them whole, don't crop. */
+.rail-item .media-fallback {
+  font-size: 0.7rem;
+}
+
+/* GitHub's preview cards are wide and full of text: show them whole, don't crop. */
 .rail-item .media.source-github img {
   object-fit: contain;
 }
 
-.rail-item .media-fallback {
-  font-size: 0.75rem;
-}
-
-/* ---------- Sections (Hacker News, GitHub, From the Web) ---------- */
+/* ===== 7. Sections (Hacker News, GitHub, News sites) ===== */
 .section {
-  margin-top: 2.75rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 70px; /* menu links stop below the sticky header, not under it */
 }
 
-.section-title {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin: 0 0 1.5rem;
-  padding-top: 0.6rem;
-  border-top: 3px solid var(--rule-strong);
-  font-family: var(--serif);
-  font-size: 1.6rem;
-  letter-spacing: -0.01em;
+.section + .section {
+  margin-top: 3.5rem;
 }
 
-/* A small colored square before the section name. */
-.section-title[class*="source-"]::before {
-  content: "";
-  width: 0.7rem;
-  height: 0.7rem;
-  background: var(--source-color);
+.section-head {
+  margin-bottom: 2rem;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.section-head p {
+  margin: 0.3rem 0 0;
+  color: var(--muted);
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2.25rem 2rem;
+  gap: 3rem 2rem;
 }
 
-/* ---------- Previous / next day ---------- */
-.pager {
-  display: flex;
-  gap: 1rem;
-  margin: 3rem 0 0;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--rule);
-}
-
-.pager a {
-  display: flex;
-  flex-direction: column;
-  font-family: var(--serif);
-  font-size: 1.1rem;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.pager a:hover {
-  text-decoration: underline;
-}
-
-.pager small {
-  color: var(--muted);
-  font-family: var(--sans);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.pager .newer {
-  margin-left: auto; /* push "next day" to the right side */
-  text-align: right;
-}
-
-.empty {
-  margin: 3rem 0;
-  padding: 3rem 1rem;
-  border: 1px dashed var(--rule);
-  color: var(--muted);
-  text-align: center;
-}
-
-/* ---------- Archive ---------- */
-.page-head {
-  padding: 2rem 0 0;
-}
-
-.page-head h1 {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: clamp(2rem, 4vw, 2.75rem);
-  letter-spacing: -0.015em;
-}
-
-.page-head p {
-  margin: 0.4rem 0 0;
-  color: var(--muted);
-}
-
+/* ===== 8. Archive ===== */
 .archive-list {
   margin: 0;
   padding: 0;
@@ -428,100 +406,142 @@ img {
 
 .archive-item {
   display: grid;
-  grid-template-columns: 4rem minmax(0, 1fr) auto;
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
   align-items: center;
-  gap: 1.25rem;
-  padding: 1rem 0;
-  border-bottom: 1px solid var(--rule);
-  text-decoration: none;
+  gap: 1.5rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line);
 }
 
 .archive-date {
   color: var(--muted);
   font-size: 0.8rem;
   text-align: center;
-  text-transform: uppercase;
 }
 
 .archive-date strong {
   display: block;
   color: var(--text);
-  font-family: var(--serif);
-  font-size: 1.9rem;
-  line-height: 1;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1.1;
 }
 
 .archive-headline {
   display: block;
-  font-family: var(--serif);
-  font-size: 1.2rem;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 650;
   line-height: 1.3;
 }
 
 .archive-item:hover .archive-headline {
-  text-decoration: underline;
+  color: var(--accent);
 }
 
 .archive-count {
   color: var(--muted);
-  font-size: 0.8rem;
-}
-
-.archive-item img {
-  width: 128px;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border-radius: 3px;
-}
-
-/* ---------- Footer ---------- */
-.site-footer {
-  margin-top: 4rem;
-  padding: 2rem 0 3rem;
-  border-top: 3px solid var(--rule-strong);
-  color: var(--muted);
   font-size: 0.85rem;
 }
 
-.wordmark-small {
-  color: var(--text);
-  font-size: 1.5rem;
+.archive-item img {
+  width: 120px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
 }
 
-/* ---------- Tablets ---------- */
+.empty {
+  margin: 1rem 0 3rem;
+  padding: 3rem 1rem;
+  border-radius: var(--radius);
+  background: var(--soft);
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ===== 9. Previous / next day, and footer ===== */
+.pager {
+  display: flex;
+  gap: 1rem;
+  margin-top: 4rem;
+}
+
+.pager a {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+.pager a:hover {
+  border-color: var(--text);
+}
+
+.pager small {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.pager .newer {
+  margin-left: auto; /* push "next day" to the right side */
+  text-align: right;
+}
+
+.site-footer {
+  margin-top: 5rem;
+  padding: 2.5rem 0 3.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.site-footer p {
+  margin: 0 0 0.3rem;
+}
+
+.site-footer strong {
+  color: var(--text);
+}
+
+/* ===== 10. Smaller screens ===== */
 @media (max-width: 960px) {
   .front {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-  .rail {
-    padding: 1rem 0 0;
-    border-top: 1px solid var(--rule);
-    border-left: 0;
+    gap: 2rem;
   }
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* ---------- Phones ---------- */
 @media (max-width: 600px) {
   .container {
-    width: min(100% - 2rem, 1200px);
+    width: min(100% - 2rem, 1140px);
   }
-  .topbar-note {
-    display: none;
+  /* Logo on one line, the menu on the next. */
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    height: auto;
+    padding: 0.75rem 0 0.5rem;
   }
-  .nav-inner {
-    justify-content: flex-start;
-    gap: 1.5rem;
+  .site-nav {
+    width: 100%;
+    gap: 1.25rem;
+  }
+  .page-head {
+    padding: 2.25rem 0 1.75rem;
   }
   .grid {
     grid-template-columns: 1fr;
   }
   .rail-item {
-    grid-template-columns: minmax(0, 1fr) 88px;
+    grid-template-columns: minmax(0, 1fr) 84px;
   }
   .archive-item {
     grid-template-columns: 3rem minmax(0, 1fr);
@@ -531,12 +551,98 @@ img {
   }
 }
 
-/* Respect readers who turned off animations in their system settings. */
-@media (prefers-reduced-motion: reduce) {
+/* ===== 11. Animation =====
+   Everything here runs only if the reader has NOT asked their system to reduce motion.
+   Without it (or in an older browser), the page simply appears, fully readable. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth; /* menu links glide to their section */
+  }
+
+  /* Smooth fade between pages (Chrome/Edge; other browsers just switch pages). */
+  @view-transition {
+    navigation: auto;
+  }
+
+  /* a) As the page opens, pieces rise into place one after another. */
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+
+  .rise {
+    animation: rise 0.8s var(--ease) both;
+    animation-delay: calc(var(--i, 0) * 80ms); /* --i comes from the HTML: 0, 1, 2... */
+  }
+
+  /* b) Small things move smoothly instead of jumping. */
+  .site-nav a::after {
+    transition: transform 0.3s var(--ease);
+  }
+  .headline a {
+    transition: background-size 0.4s var(--ease);
+  }
   .media img {
-    transition: none;
+    transition:
+      transform 0.7s var(--ease),
+      opacity 0.3s;
   }
   .media:hover img {
-    transform: none;
+    transform: scale(1.04); /* gentle zoom on the picture */
+  }
+  .pager a,
+  .archive-headline,
+  .meta a {
+    transition:
+      border-color 0.2s,
+      color 0.2s;
+  }
+
+  /* c) Scroll animations: tied to the scroll position, so no JavaScript is needed.
+        Browsers that don't support them skip this block and show everything normally. */
+  @supports (animation-timeline: view()) {
+    /* Stories fade up as they scroll into view. */
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+
+    /* A thin bar at the very top shows how far down the page you are. */
+    .progress {
+      display: block;
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 50;
+      height: 3px;
+      background: var(--accent);
+      transform-origin: 0 50%;
+      animation: fill-bar linear both;
+      animation-timeline: scroll(root);
+    }
+
+    @keyframes fill-bar {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    /* The header gains a soft shadow once you start scrolling. */
+    .site-header {
+      animation: lift-header linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 120px;
+    }
+
+    @keyframes lift-header {
+      to {
+        box-shadow: 0 10px 30px rgb(0 0 0 / 0.07);
+      }
+    }
   }
 }

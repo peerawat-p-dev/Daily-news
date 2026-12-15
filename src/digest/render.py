@@ -17,7 +17,14 @@ TEMPLATES_DIR = PROJECT_DIR / "templates"
 STATIC_DIR = PROJECT_DIR / "static"
 
 # How each source is shown to readers.
-SOURCE_NAMES = {"hackernews": "Hacker News", "github": "GitHub", "rss": "From the Web"}
+SOURCE_NAMES = {"hackernews": "Hacker News", "github": "GitHub", "rss": "News sites"}
+
+# One plain sentence under each section title, so a new reader knows what they're looking at.
+SECTION_NOTES = {
+    "hackernews": "What programmers are reading and voting for today.",
+    "github": "New open-source projects collecting the most stars this week.",
+    "rss": "The latest stories from Ars Technica and The Verge.",
+}
 
 TOP_COUNT = 4  # the lead story + 3 more at the top of the page; the rest go into sections
 
@@ -42,6 +49,7 @@ env = Environment(
 )
 env.filters["domain"] = domain  # lets templates write {{ article.url | domain }}
 env.globals["source_names"] = SOURCE_NAMES  # available in every template
+env.globals["section_notes"] = SECTION_NOTES
 
 
 def render_day(

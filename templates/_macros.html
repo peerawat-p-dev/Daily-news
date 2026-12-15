@@ -1,7 +1,7 @@
 {# Reusable pieces of HTML. A macro is like a Python function that returns HTML. #}
 
-{# The story's picture. The domain name sits behind it, so if the picture fails
-   to load (or there is none), readers see a tidy placeholder instead of a broken icon. #}
+{# The story's picture. The site name sits behind it, so if the picture fails
+   to load (or there is none), readers see a calm placeholder instead of a broken icon. #}
 {% macro media(article, eager=false) %}
 <a class="media source-{{ article.source }}" href="{{ article.url }}" tabindex="-1" aria-hidden="true">
   <span class="media-fallback">{{ article.url | domain }}</span>
@@ -11,29 +11,31 @@
 </a>
 {% endmacro %}
 
-{# Source label, headline, optional description, and the small details line. #}
-{% macro story_text(article, level=3, deck=true) %}
-{# GitHub titles look like "owner/repo: description". Split them like a headline + deck. #}
+{# Optional source label, the headline, an optional description, and one short details line.
+   label=false inside a source's own section: the section title already says where it's from. #}
+{% macro story_text(article, level=3, deck=true, label=true) %}
+{# GitHub titles look like "owner/repo: description". Split them into a headline + description. #}
 {% if article.source == "github" and ": " in article.title %}
 {% set name, _, description = article.title.partition(": ") %}
 {% else %}
 {% set name, description = article.title, "" %}
 {% endif %}
-<span class="kicker source-{{ article.source }}">{{ source_names.get(article.source, article.source) }}</span>
+{% if label %}
+<span class="label source-{{ article.source }}">{{ source_names.get(article.source, article.source) }}</span>
+{% endif %}
 <h{{ level }} class="headline"><a href="{{ article.url }}">{{ name }}</a></h{{ level }}>
 {% if deck and description %}
 <p class="deck">{{ description }}</p>
 {% endif %}
-<div class="meta">
-{% if article.author and article.source != "github" %}
-  <span>By {{ article.author }}</span>
-{% endif %}
+<p class="meta">
   <span>{{ article.url | domain }}</span>
-{% if article.score %}
-  <span>{{ "{:,}".format(article.score) }} {{ "stars" if article.source == "github" else "points" }}</span>
+{% if article.score and article.source == "github" %}
+  <span title="People who starred this project on GitHub">{{ "{:,}".format(article.score) }} stars</span>
+{% elif article.score %}
+  <span title="Votes from Hacker News readers">{{ "{:,}".format(article.score) }} points</span>
 {% endif %}
 {% if article.discussion_url %}
   <a href="{{ article.discussion_url }}">{{ "{:,}".format(article.comments or 0) }} comments</a>
 {% endif %}
-</div>
+</p>
 {% endmacro %}
