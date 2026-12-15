@@ -1,0 +1,92 @@
+# Every morning: fetch the news, save it in data/, build the website, publish it on GitHub Pages.
+# Docs: https://docs.github.com/en/actions  and  https://docs.github.com/en/pages
+name: Daily digest
+
+on:
+  schedule:
+    # Cron times are always UTC. 00:30 UTC = 07:30 in Thailand.
+    # (GitHub may start scheduled runs a few minutes late when it's busy.)
+    - cron: "30 0 * * *"
+  workflow_dispatch: # adds a "Run workflow" button on the Actions tab, for running it by hand
+  push:
+    branches: [main] # a code change on main rebuilds the site (without fetching new news)
+
+# What this workflow's automatic GITHUB_TOKEN is allowed to do. Nothing more.
+permissions:
+  contents: write # commit the new day's file in data/
+  pages: write # publish the website
+  id-token: write # proves to GitHub Pages that this workflow is allowed to publish
+
+# Never run two at once: two runs could both try to commit to data/ at the same time.
+concurrency:
+  group: daily-digest
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15 # stop a stuck run instead of using up free minutes
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip # reuse downloaded packages between runs, so installing is faster
+          cache-dependency-path: pyproject.toml
+
+      # -e (editable) keeps the code in this folder. render.py finds templates/ and static/
+      # next to src/, which only works if the code is not copied into site-packages.
+      - name: Install
+        run: pip install -e ".[dev]"
+
+      - name: Check the code
+        run: |
+          ruff check src tests
+          python -m pytest -q
+
+      - name: Fetch today's news and build the site
+        if: github.event_name != 'push'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # higher GitHub search rate limit
+        run: python -m digest.main
+
+      - name: Save today's news in the repository
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "Nothing new to save."
+          else
+            git commit -m "Daily digest for $(date -u +%Y-%m-%d)"
+            git pull --rebase   # in case someone pushed to main while this was running
+            git push
+          fi
+
+      - name: Build the site (code change only, no new news)
+        if: github.event_name == 'push'
+        run: python -m digest.render
+
+      - name: Prepare GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  # A separate job, because GitHub Pages publishes from its own protected "environment".
+  deploy:
+    needs: build # only after build succeeded
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v4

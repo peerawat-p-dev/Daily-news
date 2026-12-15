@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Archive · Tech Digest{% endblock %}
+
+{% block content %}
+    <header class="page-head">
+      <h1 class="rise" style="--i: 0">Archive</h1>
+      <p class="intro rise" style="--i: 1">{{ day_count }} {{ "day" if day_count == 1 else "days" }} of tech news, newest first. Pick a day to read it.</p>
+    </header>
+
+{% for month, month_days in months %}
+    <section class="section">
+      <header class="section-head reveal">
+        <h2>{{ month }}</h2>
+      </header>
+      <ul class="archive-list">
+{% for day, articles in month_days %}
+        <li class="reveal">
+          <a class="archive-item" href="{{ day.isoformat() }}.html">
+            <time class="archive-date" datetime="{{ day.isoformat() }}"><strong>{{ day.day }}</strong>{{ day.strftime("%a") }}</time>
+            <span class="archive-text">
+              <span class="archive-headline">{{ articles[0].title if articles else "No articles" }}</span>
+              <span class="archive-count">{{ articles | length }} stories</span>
+            </span>
+{% if articles and articles[0].image_url %}
+            <img src="{{ articles[0].image_url }}" alt="" loading="lazy" referrerpolicy="no-referrer">
+{% endif %}
+          </a>
+        </li>
+{% endfor %}
+      </ul>
+    </section>
+{% else %}
+    <p class="empty">Nothing collected yet.</p>
+{% endfor %}
+{% endblock %}

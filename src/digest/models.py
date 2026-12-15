@@ -24,3 +24,4 @@ class Article:
     comments: int | None = None
     published: datetime | None = None
     discussion_url: str | None = None  # e.g. the HN comments page
+    image_url: str | None = None  # a picture for the story (None = show a placeholder)
