@@ -3,10 +3,14 @@
 Step 1: normalize URLs, so the same link written two ways matches.
 Step 2: dedupe, so a story found by two sources appears only once.
 Step 3: rank, so the best of every source is near the top.
+Step 4: save the list to data/YYYY-MM-DD.json.
 """
 
-from datetime import UTC, datetime
+import json
+from dataclasses import asdict
+from datetime import UTC, date, datetime
 from itertools import zip_longest
+from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from digest.models import Article
@@ -101,3 +105,29 @@ def rank(articles: list[Article]) -> list[Article]:
     # Each round holds one article per source, or None for a source that has run out.
     rounds = zip_longest(*by_source.values())
     return [article for one_round in rounds for article in one_round if article is not None]
+
+
+def _to_dict(article: Article) -> dict:
+    """Turn an Article into plain values that JSON can store."""
+    data = asdict(article)
+    if article.published is not None:
+        data["published"] = article.published.isoformat()  # JSON has no date type, so use text
+    return data
+
+
+def save(articles: list[Article], day: date, data_dir: Path = Path("data")) -> Path:
+    """Write the articles to data_dir/YYYY-MM-DD.json and return that path.
+
+    Running twice on the same day replaces that day's file.
+    """
+    data_dir.mkdir(parents=True, exist_ok=True)  # exist_ok: fine if it's already there
+    path = data_dir / f"{day.isoformat()}.json"
+
+    content = {
+        "date": day.isoformat(),
+        "articles": [_to_dict(article) for article in articles],
+    }
+    # ensure_ascii=False keeps characters like "é" readable instead of "\u00e9".
+    text = json.dumps(content, indent=2, ensure_ascii=False)
+    path.write_text(text + "\n", encoding="utf-8")
+    return path

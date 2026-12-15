@@ -1,11 +1,12 @@
 """Tests for digest.pipeline. Run with: python -m pytest"""
 
-from datetime import UTC, datetime
+import json
+from datetime import UTC, date, datetime
 
 import pytest
 
 from digest.models import Article
-from digest.pipeline import dedupe, normalize_url, rank
+from digest.pipeline import dedupe, normalize_url, rank, save
 
 
 @pytest.mark.parametrize(
@@ -123,3 +124,59 @@ def test_rank_keeps_every_article_when_one_source_is_longer():
 
 def test_rank_empty_list():
     assert rank([]) == []
+
+
+DAY = date(2026, 12, 14)
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+# tmp_path is a pytest fixture: a new empty folder for each test, so we never touch data/.
+def test_save_writes_the_articles_to_a_file_named_after_the_day(tmp_path):
+    article = make(
+        "story", "hackernews", score=300, published=datetime(2026, 12, 14, 8, 30, tzinfo=UTC)
+    )
+    path = save([article], DAY, tmp_path)
+
+    assert path == tmp_path / "2026-12-14.json"
+    assert read_json(path) == {
+        "date": "2026-12-14",
+        "articles": [
+            {
+                "title": "story",
+                "url": "https://example.com/story",
+                "source": "hackernews",
+                "score": 300,
+                "author": None,
+                "comments": None,
+                "published": "2026-12-14T08:30:00+00:00",
+                "discussion_url": None,
+            }
+        ],
+    }
+
+
+def test_save_keeps_the_order_and_handles_missing_dates(tmp_path):
+    path = save([make("b", "rss"), make("a", "rss")], DAY, tmp_path)
+    saved = read_json(path)["articles"]
+    assert [item["title"] for item in saved] == ["b", "a"]
+    assert saved[0]["published"] is None
+
+
+def test_save_creates_the_folder_if_it_is_missing(tmp_path):
+    path = save([], DAY, tmp_path / "new" / "data")
+    assert read_json(path)["articles"] == []
+
+
+def test_save_twice_on_the_same_day_replaces_the_file(tmp_path):
+    save([make("morning", "rss")], DAY, tmp_path)
+    path = save([make("evening", "rss")], DAY, tmp_path)
+    assert [item["title"] for item in read_json(path)["articles"]] == ["evening"]
+
+
+def test_save_keeps_non_english_text_readable(tmp_path):
+    title = "Café ข่าว"  # "Café" and the Thai word for "news"
+    path = save([make(title, "rss")], DAY, tmp_path)
+    assert title in path.read_text(encoding="utf-8")
