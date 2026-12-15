@@ -3,19 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A daily digest of the top tech news from Hacker News, GitHub and RSS feeds.">
   <title>{% block title %}Tech Digest{% endblock %}</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%236366f1'/><stop offset='1' stop-color='%23ec4899'/></linearGradient></defs><rect width='32' height='32' rx='8' fill='url(%23g)'/></svg>">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1><a href="index.html">Tech Digest</a></h1>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span>Tech Digest</a>
+      <nav class="site-nav">
+        <a href="index.html"{% if active == "today" %} aria-current="page"{% endif %}>Today</a>
+        <a href="archive.html"{% if active == "archive" %} aria-current="page"{% endif %}>Archive</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
+  <main class="container">
 {% block content %}{% endblock %}
   </main>
 
-  <footer>
-    <p>Collected automatically from Hacker News, GitHub and RSS feeds.</p>
+  <footer class="container site-footer">
+    <p>Collected automatically from Hacker News, GitHub and RSS feeds. Updated every day.</p>
   </footer>
 </body>
 </html>

@@ -1,28 +1,55 @@
 {% extends "base.html" %}
 
-{% block title %}Tech Digest · {{ day.isoformat() }}{% endblock %}
+{% block title %}Tech Digest · {{ day.strftime("%d %b %Y") }}{% endblock %}
 
 {% block content %}
-    <h2>{{ day.strftime("%A, %d %B %Y") }}</h2>
+{% set sources = articles | map(attribute="source") | unique | list %}
+    <section class="hero">
+      <p class="eyebrow">Daily briefing</p>
+      <h2>{{ day.strftime("%A, %d %B %Y") }}</h2>
+      <p class="summary">{{ articles | length }} {{ "story" if articles | length == 1 else "stories" }} from {{ sources | length }} {{ "source" if sources | length == 1 else "sources" }}</p>
+{% if sources %}
+      <ul class="chips">
+{% for source in sources %}
+        <li class="chip source-{{ source }}">{{ source_names.get(source, source) }} <span>{{ articles | selectattr("source", "equalto", source) | list | length }}</span></li>
+{% endfor %}
+      </ul>
+{% endif %}
+    </section>
 
 {% if articles %}
     <ol class="articles">
 {% for article in articles %}
-      <li>
-        <a href="{{ article.url }}">{{ article.title }}</a>
-        <div class="meta">
-          {{ article.source }}
+      <li class="card source-{{ article.source }}">
+        <span class="rank">{{ "%02d" | format(loop.index) }}</span>
+        <div>
+          <h3><a href="{{ article.url }}">{{ article.title }}</a></h3>
+          <div class="meta">
+            <span class="badge">{{ source_names.get(article.source, article.source) }}</span>
+            <span>{{ article.url | domain }}</span>
 {% if article.score %}
-          · {{ article.score }} {{ "stars" if article.source == "github" else "points" }}
+            <span>{{ "{:,}".format(article.score) }} {{ "stars" if article.source == "github" else "points" }}</span>
 {% endif %}
 {% if article.discussion_url %}
-          · <a href="{{ article.discussion_url }}">{{ article.comments or 0 }} comments</a>
+            <a href="{{ article.discussion_url }}">{{ "{:,}".format(article.comments or 0) }} comments</a>
 {% endif %}
+          </div>
         </div>
       </li>
 {% endfor %}
     </ol>
 {% else %}
-    <p>No articles for this day.</p>
+    <p class="empty">No articles for this day.</p>
+{% endif %}
+
+{% if newer or older %}
+    <nav class="pager" aria-label="Other days">
+{% if older %}
+      <a href="{{ older.isoformat() }}.html">← {{ older.strftime("%d %b") }}</a>
+{% endif %}
+{% if newer %}
+      <a class="newer" href="{{ newer.isoformat() }}.html">{{ newer.strftime("%d %b") }} →</a>
+{% endif %}
+    </nav>
 {% endif %}
 {% endblock %}

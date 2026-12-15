@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Archive · Tech Digest{% endblock %}
+
+{% block content %}
+    <section class="hero">
+      <p class="eyebrow">Archive</p>
+      <h2>Every past day</h2>
+      <p class="summary">{{ day_count }} {{ "day" if day_count == 1 else "days" }} collected so far</p>
+    </section>
+
+{% for month, month_days in months %}
+    <h3 class="month">{{ month }}</h3>
+    <ul class="days">
+{% for day, articles in month_days %}
+      <li>
+        <a href="{{ day.isoformat() }}.html">
+          <span class="day-num">{{ day.day }}</span>
+          <span class="day-info"><strong>{{ day.strftime("%A") }}</strong> <span>{{ articles | length }} stories</span></span>
+          <span class="day-top">{{ articles[0].title if articles else "No articles" }}</span>
+        </a>
+      </li>
+{% endfor %}
+    </ul>
+{% else %}
+    <p class="empty">Nothing collected yet.</p>
+{% endfor %}
+{% endblock %}

@@ -7,6 +7,7 @@ from datetime import UTC, datetime
 
 from digest.models import Article
 from digest.pipeline import dedupe, rank, save
+from digest.render import build_site
 from digest.sources.base import SourceError
 from digest.sources.github import fetch_trending_repos
 from digest.sources.hackernews import fetch_top_stories
@@ -75,6 +76,10 @@ def main() -> int:
     today = datetime.now(UTC).date()
     path = save(articles, today)
     print(f"\nSaved {len(articles)} articles to {path}")
+
+    # --- Website: rebuild every page from all saved days in data/ ---
+    index = build_site()
+    print(f"Built the website: open {index.resolve()}")
     return 0
 
 
