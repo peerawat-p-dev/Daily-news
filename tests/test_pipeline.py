@@ -6,7 +6,7 @@ from datetime import UTC, date, datetime
 import pytest
 
 from digest.models import Article
-from digest.pipeline import dedupe, normalize_url, rank, save
+from digest.pipeline import dedupe, load, normalize_url, rank, save
 
 
 @pytest.mark.parametrize(
@@ -177,6 +177,32 @@ def test_save_twice_on_the_same_day_replaces_the_file(tmp_path):
 
 
 def test_save_keeps_non_english_text_readable(tmp_path):
-    title = "Café ข่าว"  # "Café" and the Thai word for "news"
+    title = "CafÃ© à¸‚à¹ˆà¸²à¸§"  # "CafÃ©" and the Thai word for "news"
     path = save([make(title, "rss")], DAY, tmp_path)
     assert title in path.read_text(encoding="utf-8")
+
+
+# load() is the reverse of save(): what goes in must come back out the same.
+def test_load_gives_back_what_save_wrote(tmp_path):
+    articles = [
+        make("a", "hackernews", score=5, published=datetime(2026, 12, 14, 8, 30, tzinfo=UTC)),
+        make("b", "rss"),  # no published date
+    ]
+    path = save(articles, DAY, tmp_path)
+
+    day, loaded = load(path)
+
+    assert day == DAY
+    assert loaded == articles  # dataclasses compare field by field
+
+
+def test_load_turns_dates_back_into_datetimes(tmp_path):
+    published = datetime(2026, 12, 14, 8, 30, tzinfo=UTC)
+    path = save([make("a", "rss", published=published)], DAY, tmp_path)
+    _, loaded = load(path)  # _ means "I don't need this value"
+    assert isinstance(loaded[0].published, datetime)
+
+
+def test_load_a_day_with_no_articles(tmp_path):
+    path = save([], DAY, tmp_path)
+    assert load(path) == (DAY, [])

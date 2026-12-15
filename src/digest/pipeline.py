@@ -3,7 +3,7 @@
 Step 1: normalize URLs, so the same link written two ways matches.
 Step 2: dedupe, so a story found by two sources appears only once.
 Step 3: rank, so the best of every source is near the top.
-Step 4: save the list to data/YYYY-MM-DD.json.
+Step 4: save the list to data/YYYY-MM-DD.json (and load it back later).
 """
 
 import json
@@ -131,3 +131,19 @@ def save(articles: list[Article], day: date, data_dir: Path = Path("data")) -> P
     text = json.dumps(content, indent=2, ensure_ascii=False)
     path.write_text(text + "\n", encoding="utf-8")
     return path
+
+
+def _from_dict(data: dict) -> Article:
+    """Turn one saved dict back into an Article (the reverse of _to_dict)."""
+    data = dict(data)  # a copy, so we don't change the dict we were given
+    if data.get("published") is not None:
+        data["published"] = datetime.fromisoformat(data["published"])  # text -> datetime
+    return Article(**data)  # ** passes each key as a keyword: title=..., url=..., ...
+
+
+def load(path: Path) -> tuple[date, list[Article]]:
+    """Read a file written by save() and return its day and its articles."""
+    content = json.loads(path.read_text(encoding="utf-8"))
+    day = date.fromisoformat(content["date"])
+    articles = [_from_dict(item) for item in content["articles"]]
+    return day, articles
