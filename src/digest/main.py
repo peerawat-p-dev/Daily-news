@@ -3,8 +3,10 @@
 import logging
 import os
 import sys
+from datetime import UTC, datetime
 
 from digest.models import Article
+from digest.pipeline import dedupe, rank, save
 from digest.sources.base import SourceError
 from digest.sources.github import fetch_trending_repos
 from digest.sources.hackernews import fetch_top_stories
@@ -14,7 +16,7 @@ from digest.sources.rss import FEEDS, fetch_feed
 def print_section(name: str, articles: list[Article]) -> None:
     """Print a heading, then one numbered line per article."""
     print(f"\n== {name} ==")
-    for rank, article in enumerate(articles, start=1):
+    for number, article in enumerate(articles, start=1):
         # Collect only the details this article actually has.
         parts = []
         if article.score > 0:  # RSS articles have no score (always 0)
@@ -22,7 +24,7 @@ def print_section(name: str, articles: list[Article]) -> None:
         if article.comments is not None:  # GitHub repos and RSS have no comments
             parts.append(f"{article.comments} comments")
 
-        line = f"{rank:>2}. {article.title}"
+        line = f"{number:>2}. {article.title}"
         if parts:  # an empty list counts as False -> no "()" for RSS
             line += f"  ({', '.join(parts)})"
         print(line)
@@ -65,6 +67,14 @@ def main() -> int:
     # Fail only if EVERY source failed (an empty list counts as False).
     if not hn and not gh and not rss:
         return 1
+
+    # --- Pipeline: merge -> remove duplicates -> rank -> save ---
+    # The order matters: dedupe first, so the same story can't take two places in the ranking.
+    articles = rank(dedupe(hn + gh + rss))
+    # Use the UTC date, so the file name is the same on your PC and on GitHub's servers.
+    today = datetime.now(UTC).date()
+    path = save(articles, today)
+    print(f"\nSaved {len(articles)} articles to {path}")
     return 0
 
 
