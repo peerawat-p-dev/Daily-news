@@ -2,20 +2,16 @@
    Sections: 1 settings · 2 base · 3 header · 4 page heading · 5 story pieces · 6 top stories
              7 sections · 8 archive · 9 pager and footer · 10 smaller screens · 11 animation */
 
-/* ===== 1. Settings: every color and font lives here ===== */
+/* ===== 1. Settings: every color and font lives here =====
+   Light theme only, black text on white, one gray for details. No color accents. */
 :root {
-  color-scheme: light dark;
+  color-scheme: light; /* keep form controls and scrollbars light too, even in dark Windows */
   --bg: #ffffff;
-  --text: #1d1d1f;
-  --muted: #6e6e73;
-  --line: #e8e8ed;
-  --soft: #f5f5f7; /* picture placeholders */
-  --accent: #0066cc;
-
-  /* A small colored dot per source. Color is a hint only, never the only clue. */
-  --hn: #e8590c;
-  --github: #7048e8;
-  --rss: #1c7ed6;
+  --text: #111111;
+  --muted: #707070;
+  --line: #ededed;
+  --soft: #f6f6f6; /* picture placeholders */
+  --accent: #111111; /* focus outline and progress bar */
 
   --font: "Segoe UI Variable Text", system-ui, -apple-system, "Segoe UI", Roboto,
     "Noto Sans Thai", sans-serif;
@@ -23,20 +19,6 @@
     "Noto Sans Thai", sans-serif;
   --radius: 12px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1); /* starts fast, ends softly */
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #101012;
-    --text: #f5f5f7;
-    --muted: #a1a1a6;
-    --line: #26262a;
-    --soft: #1c1c1f;
-    --accent: #4da3ff;
-    --hn: #ff922b;
-    --github: #9775fa;
-    --rss: #4dabf7;
-  }
 }
 
 /* ===== 2. Base ===== */
@@ -103,9 +85,7 @@ img {
   top: 0;
   z-index: 20;
   border-bottom: 1px solid var(--line);
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
-  backdrop-filter: saturate(180%) blur(16px); /* frosted glass over the page */
-  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  background: var(--bg);
 }
 
 .header-inner {
@@ -121,15 +101,15 @@ img {
   align-items: center;
   gap: 0.55rem;
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   white-space: nowrap;
 }
 
 .wordmark-dot {
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   background: var(--text);
 }
@@ -175,66 +155,38 @@ img {
 
 /* ===== 4. Page heading ===== */
 .page-head {
-  max-width: 44rem;
-  padding: 3.5rem 0 2.5rem;
-}
-
-.eyebrow {
-  margin: 0 0 0.5rem;
-  color: var(--accent);
-  font-size: 0.9rem;
-  font-weight: 600;
+  max-width: 42rem;
+  padding: 4rem 0 3rem;
 }
 
 .page-head h1 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.1rem, 5vw, 3.25rem); /* grows with the screen, within limits */
-  font-weight: 700;
+  font-size: clamp(2rem, 4.5vw, 3rem); /* grows with the screen, within limits */
+  font-weight: 650;
   line-height: 1.08;
   letter-spacing: -0.03em;
 }
 
 .intro {
-  margin: 0.9rem 0 0;
+  margin: 0.75rem 0 0;
   color: var(--muted);
-  font-size: 1.15rem;
+  font-size: 1.1rem;
 }
 
 /* ===== 5. Pieces every story uses ===== */
-.source-hackernews {
-  --dot: var(--hn);
-}
-.source-github {
-  --dot: var(--github);
-}
-.source-rss {
-  --dot: var(--rss);
-}
-
 .label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin-bottom: 0.4rem;
+  display: block;
+  margin-bottom: 0.35rem;
   color: var(--muted);
   font-size: 0.8rem;
-  font-weight: 600;
-}
-
-.label::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--dot, var(--muted));
 }
 
 .headline {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 650;
+  font-size: 1.15rem;
+  font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.012em;
   overflow-wrap: anywhere; /* long repo names can't break the layout */
@@ -273,7 +225,7 @@ img {
 }
 
 .meta a:hover {
-  color: var(--accent);
+  color: var(--text);
 }
 
 /* The picture box: fixed shape, the site name waiting behind the picture. */
@@ -281,10 +233,19 @@ img {
   position: relative;
   display: block;
   aspect-ratio: 16 / 9;
-  margin-bottom: 1rem;
+  margin-bottom: 0.9rem;
   overflow: hidden;
   border-radius: var(--radius);
   background: var(--soft);
+}
+
+/* A hairline inside the picture's edge, so white pictures don't melt into the white page. */
+.media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06);
 }
 
 .media-fallback {
@@ -311,8 +272,7 @@ img {
 .front {
   display: grid;
   grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
-  gap: 3.5rem;
-  padding-bottom: 3.5rem;
+  gap: 3.5rem; /* no bottom padding: the next section's top space is enough */
 }
 
 .lead .headline {
@@ -364,25 +324,21 @@ img {
 }
 
 /* ===== 7. Sections (Hacker News, GitHub, News sites) ===== */
+/* Sections are separated by white space only, no lines. */
 .section {
-  padding-top: 3rem;
-  border-top: 1px solid var(--line);
-  scroll-margin-top: 70px; /* menu links stop below the sticky header, not under it */
-}
-
-.section + .section {
-  margin-top: 3.5rem;
+  padding-top: 4.5rem;
+  scroll-margin-top: 50px; /* menu links stop below the sticky header, not under it */
 }
 
 .section-head {
-  margin-bottom: 2rem;
+  margin-bottom: 1.75rem;
 }
 
 .section-head h2 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.75rem;
-  font-weight: 700;
+  font-size: 1.6rem;
+  font-weight: 650;
   letter-spacing: -0.025em;
 }
 
@@ -436,7 +392,8 @@ img {
 }
 
 .archive-item:hover .archive-headline {
-  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .archive-count {
@@ -464,20 +421,18 @@ img {
 .pager {
   display: flex;
   gap: 1rem;
-  margin-top: 4rem;
+  margin-top: 5rem;
 }
 
 .pager a {
   display: flex;
   flex-direction: column;
-  padding: 1rem 1.25rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
   font-weight: 600;
 }
 
 .pager a:hover {
-  border-color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .pager small {
@@ -492,11 +447,11 @@ img {
 }
 
 .site-footer {
-  margin-top: 5rem;
-  padding: 2.5rem 0 3.5rem;
+  margin-top: 6rem;
+  padding: 2rem 0 3rem;
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
 }
 
 .site-footer p {
@@ -592,12 +547,8 @@ img {
   .media:hover img {
     transform: scale(1.04); /* gentle zoom on the picture */
   }
-  .pager a,
-  .archive-headline,
   .meta a {
-    transition:
-      border-color 0.2s,
-      color 0.2s;
+    transition: color 0.2s;
   }
 
   /* c) Scroll animations: tied to the scroll position, so no JavaScript is needed.
@@ -616,7 +567,7 @@ img {
       position: fixed;
       inset: 0 0 auto;
       z-index: 50;
-      height: 3px;
+      height: 2px;
       background: var(--accent);
       transform-origin: 0 50%;
       animation: fill-bar linear both;
@@ -629,19 +580,6 @@ img {
       }
       to {
         transform: scaleX(1);
-      }
-    }
-
-    /* The header gains a soft shadow once you start scrolling. */
-    .site-header {
-      animation: lift-header linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 120px;
-    }
-
-    @keyframes lift-header {
-      to {
-        box-shadow: 0 10px 30px rgb(0 0 0 / 0.07);
       }
     }
   }

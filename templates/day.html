@@ -12,9 +12,8 @@
 {% block content %}
     {# "rise" fades each piece up as the page opens; --i sets the order (0 first). #}
     <header class="page-head">
-      <p class="eyebrow rise" style="--i: 0">Today in tech</p>
-      <h1 class="rise" style="--i: 1">{{ day.strftime("%A, %d %B %Y") }}</h1>
-      <p class="intro rise" style="--i: 2">{{ articles | length }} {{ "story" if articles | length == 1 else "stories" }} people are talking about, picked from Hacker News, GitHub and tech news sites.</p>
+      <h1 class="rise" style="--i: 0">{{ day.strftime("%A, %d %B %Y") }}</h1>
+      <p class="intro rise" style="--i: 1">{{ articles | length }} {{ "story" if articles | length == 1 else "stories" }} people are talking about, picked from Hacker News, GitHub and tech news sites.</p>
     </header>
 
 {% if lead %}

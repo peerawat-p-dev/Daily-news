@@ -4,9 +4,8 @@
 
 {% block content %}
     <header class="page-head">
-      <p class="eyebrow rise" style="--i: 0">Archive</p>
-      <h1 class="rise" style="--i: 1">Every day so far</h1>
-      <p class="intro rise" style="--i: 2">{{ day_count }} {{ "day" if day_count == 1 else "days" }} of tech news, newest first. Pick a day to read it.</p>
+      <h1 class="rise" style="--i: 0">Archive</h1>
+      <p class="intro rise" style="--i: 1">{{ day_count }} {{ "day" if day_count == 1 else "days" }} of tech news, newest first. Pick a day to read it.</p>
     </header>
 
 {% for month, month_days in months %}
