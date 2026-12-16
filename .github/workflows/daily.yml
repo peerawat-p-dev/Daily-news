@@ -5,8 +5,12 @@ name: Daily digest
 on:
   schedule:
     # Cron times are always UTC. 00:30 UTC = 07:30 in Thailand.
-    # (GitHub may start scheduled runs a few minutes late when it's busy.)
+    # GitHub may start scheduled runs late when it's busy, and sometimes skips one entirely.
     - cron: "30 0 * * *"
+    # Backup: 03:17 UTC = 10:17 in Thailand, in case the first run was skipped.
+    # Running twice on the same day is safe: save() just replaces that day's file.
+    # An odd minute like :17 avoids the start of the hour, when GitHub is busiest.
+    - cron: "17 3 * * *"
   workflow_dispatch: # adds a "Run workflow" button on the Actions tab, for running it by hand
   push:
     branches: [main] # a code change on main rebuilds the site (without fetching new news)
