@@ -4,13 +4,15 @@ name: Daily digest
 
 on:
   schedule:
-    # Cron times are always UTC. 00:30 UTC = 07:30 in Thailand.
+    # Cron times are always UTC. 21:47 UTC = 04:47 in Thailand (the next day).
     # GitHub may start scheduled runs late when it's busy, and sometimes skips one entirely.
-    - cron: "30 0 * * *"
-    # Backup: 03:17 UTC = 10:17 in Thailand, in case the first run was skipped.
+    # Around 00:00 UTC is the busiest time (many repos run daily jobs then), so we stay
+    # away from it, and start early so even a 2-hour delay finishes before 07:00 Thailand.
+    - cron: "47 21 * * *"
+    # Backup: 01:13 UTC = 08:13 in Thailand, in case the first run was skipped.
     # Running twice on the same day is safe: save() just replaces that day's file.
-    # An odd minute like :17 avoids the start of the hour, when GitHub is busiest.
-    - cron: "17 3 * * *"
+    # Odd minutes like :47 and :13 avoid the start of the hour, when GitHub is busiest.
+    - cron: "13 1 * * *"
   workflow_dispatch: # adds a "Run workflow" button on the Actions tab, for running it by hand
   push:
     branches: [main] # a code change on main rebuilds the site (without fetching new news)
@@ -66,7 +68,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "Nothing new to save."
           else
-            git commit -m "Daily digest for $(date -u +%Y-%m-%d)"
+            git commit -m "Daily digest for $(TZ=Asia/Bangkok date +%Y-%m-%d)" # same date as the file
             git pull --rebase   # in case someone pushed to main while this was running
             git push
           fi

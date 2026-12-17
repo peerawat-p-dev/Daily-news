@@ -3,7 +3,7 @@
 import logging
 import os
 import sys
-from datetime import UTC, datetime
+from datetime import datetime, timedelta, timezone
 
 from digest.images import add_images
 from digest.models import Article
@@ -13,6 +13,9 @@ from digest.sources.base import SourceError
 from digest.sources.github import fetch_trending_repos
 from digest.sources.hackernews import fetch_top_stories
 from digest.sources.rss import FEEDS, fetch_feed
+
+# A fixed +7 offset: Thailand has no daylight saving, and this needs no tzdata on Windows.
+THAILAND = timezone(timedelta(hours=7))
 
 
 def print_section(name: str, articles: list[Article]) -> None:
@@ -74,8 +77,9 @@ def main() -> int:
     # The order matters: dedupe first, so the same story can't take two places in the ranking.
     articles = rank(dedupe(hn + gh + rss))
     articles = add_images(articles)  # downloads pages in parallel, so it takes a few seconds
-    # Use the UTC date, so the file name is the same on your PC and on GitHub's servers.
-    today = datetime.now(UTC).date()
+    # Use the Thailand date, so the file name is the same on your PC and on GitHub's servers,
+    # and so an early-morning run (still yesterday in UTC) gets today's date.
+    today = datetime.now(THAILAND).date()
     path = save(articles, today)
     print(f"\nSaved {len(articles)} articles to {path}")
 
