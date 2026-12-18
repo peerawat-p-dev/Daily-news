@@ -5,9 +5,9 @@
       "title": "Internet Friends",
       "url": "https://xkcd.com/3338/",
       "source": "hackernews",
-      "score": 1778,
+      "score": 2440,
       "author": "bergie",
-      "comments": 356,
+      "comments": 496,
       "published": "2026-12-16T18:53:47+00:00",
       "discussion_url": "https://news.ycombinator.com/item?id=50924121",
       "image_url": "https://imgs.xkcd.com/internet_friends_crop.png"
@@ -16,12 +16,45 @@
       "title": "walidboulanouar/freefall: The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
       "url": "https://github.com/walidboulanouar/freefall",
       "source": "github",
-      "score": 25932,
+      "score": 27203,
       "author": "walidboulanouar",
       "comments": null,
       "published": "2026-12-15T00:03:35+00:00",
       "discussion_url": null,
       "image_url": "https://opengraph.githubassets.com/1/walidboulanouar/freefall"
+    },
+    {
+      "title": "Meta’s massive AI data center is putting Congress’ new permitting law to the test",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law",
+      "source": "rss",
+      "score": 0,
+      "author": "Justine Calma",
+      "comments": null,
+      "published": "2026-12-18T02:01:55+00:00",
+      "discussion_url": null,
+      "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/STKS528_DATA_CENTERS_C.jpg?quality=90&strip=all&crop=0,0,100,100"
+    },
+    {
+      "title": "Bill C-22's passage is a generational mistake",
+      "url": "https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake",
+      "source": "hackernews",
+      "score": 1416,
+      "author": "laurex",
+      "comments": 394,
+      "published": "2026-12-17T14:24:52+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=50936183",
+      "image_url": "https://openmedia.org/images/jcogs_img/cache/1200x630_pressreleaseogimage_openmedia_-_28de80_-_140842e447488cfd9106ffdd9899088888b0e7ea.png"
+    },
+    {
+      "title": "saadkamal/opensky: The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
+      "url": "https://github.com/saadkamal/opensky",
+      "source": "github",
+      "score": 5063,
+      "author": "saadkamal",
+      "comments": null,
+      "published": "2026-12-14T22:23:08+00:00",
+      "discussion_url": null,
+      "image_url": "https://opengraph.githubassets.com/1/saadkamal/opensky"
     },
     {
       "title": "NYC passes Delivery Protection Act that would limit Amazon’s third-party deliveries",
@@ -35,26 +68,26 @@
       "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-1726228474.jpg?quality=90&strip=all&crop=0,0,100,100"
     },
     {
-      "title": "Bill C-22's passage is a generational mistake",
-      "url": "https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake",
+      "title": "Mistral 5 Nano and Flash",
+      "url": "https://mistral.ai/news/mistral-5/",
       "source": "hackernews",
-      "score": 1236,
-      "author": "laurex",
-      "comments": 348,
-      "published": "2026-12-17T14:24:52+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=50936183",
-      "image_url": "https://openmedia.org/images/jcogs_img/cache/1200x630_pressreleaseogimage_openmedia_-_28de80_-_140842e447488cfd9106ffdd9899088888b0e7ea.png"
+      "score": 1195,
+      "author": "terramex",
+      "comments": 318,
+      "published": "2026-12-17T18:33:57+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=50940325",
+      "image_url": "https://mistral.ai/cms-media/api/media/file/Property%201%3DLandscape.jpg"
     },
     {
-      "title": "saadkamal/opensky: The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
-      "url": "https://github.com/saadkamal/opensky",
+      "title": "lymvista/DeskDive: Open-source ~17 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP.",
+      "url": "https://github.com/lymvista/DeskDive",
       "source": "github",
-      "score": 4822,
-      "author": "saadkamal",
+      "score": 2464,
+      "author": "lymvista",
       "comments": null,
-      "published": "2026-12-14T22:23:08+00:00",
+      "published": "2026-12-15T09:45:49+00:00",
       "discussion_url": null,
-      "image_url": "https://opengraph.githubassets.com/1/saadkamal/opensky"
+      "image_url": "https://opengraph.githubassets.com/1/lymvista/DeskDive"
     },
     {
       "title": "Dreame drops out of CES 2027 amid signs of financial trouble",
@@ -68,21 +101,21 @@
       "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/IMG_6183.jpg?quality=90&strip=all&crop=0,0,100,100"
     },
     {
-      "title": "Mistral 5 Nano and Flash",
-      "url": "https://mistral.ai/news/mistral-5/",
+      "title": "Goodbye Electron: Native desktop and web on Rune",
+      "url": "https://opencode.ai/changelog/v2.6.0",
       "source": "hackernews",
-      "score": 909,
-      "author": "terramex",
-      "comments": 245,
-      "published": "2026-12-17T18:33:57+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=50940325",
-      "image_url": "https://mistral.ai/cms-media/api/media/file/Property%201%3DLandscape.jpg"
+      "score": 889,
+      "author": "wondersky",
+      "comments": 517,
+      "published": "2026-12-17T15:01:06+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=50936753",
+      "image_url": "https://opencode.ai/og/changelog-release-f93d336273.png"
     },
     {
       "title": "anomalyco/blood: A safe systems programming language with zero unsafe, typed effects, value semantics, and a self-hosting compiler.",
       "url": "https://github.com/anomalyco/blood",
       "source": "github",
-      "score": 2389,
+      "score": 2409,
       "author": "anomalyco",
       "comments": null,
       "published": "2026-12-12T01:26:58+00:00",
@@ -101,26 +134,26 @@
       "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2305264494.jpg?quality=90&strip=all&crop=0,0,100,100"
     },
     {
-      "title": "Goodbye Electron: Native desktop and web on Rune",
-      "url": "https://opencode.ai/changelog/v2.6.0",
+      "title": "Keycloak authentication bypass/account takeover vulnerability",
+      "url": "https://nvd.nist.gov/vuln/detail/cve-2026-127227",
       "source": "hackernews",
-      "score": 795,
-      "author": "wondersky",
-      "comments": 462,
-      "published": "2026-12-17T15:01:06+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=50936753",
-      "image_url": "https://opencode.ai/og/changelog-release-f93d336273.png"
+      "score": 333,
+      "author": "mahmoudimus",
+      "comments": 100,
+      "published": "2026-12-17T20:44:55+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=50942394",
+      "image_url": null
     },
     {
-      "title": "lymvista/DeskDive: Open-source ~17 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP.",
-      "url": "https://github.com/lymvista/DeskDive",
+      "title": "azakhary/humanoit: Open-source 3D character editor for body and face sculpting, strand-based hair grooming, garment design and animation.",
+      "url": "https://github.com/azakhary/humanoit",
       "source": "github",
-      "score": 2280,
-      "author": "lymvista",
+      "score": 1768,
+      "author": "azakhary",
       "comments": null,
-      "published": "2026-12-15T09:45:49+00:00",
+      "published": "2026-12-15T16:09:30+00:00",
       "discussion_url": null,
-      "image_url": "https://opengraph.githubassets.com/1/lymvista/DeskDive"
+      "image_url": "https://opengraph.githubassets.com/1/azakhary/humanoit"
     },
     {
       "title": "Googlebooks are getting a new Apps Lab for running Linux apps",
@@ -134,54 +167,21 @@
       "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/09/268755_Google_event_Acer_Googlebook_14_ADiBenedetto_0001.jpg?quality=90&strip=all&crop=0,0,100,100"
     },
     {
-      "title": "Claude Conjectures",
-      "url": "https://www.anthropic.com/conjectures",
+      "title": "Gmail \"Send as\" for third-party accounts is staying",
+      "url": "https://support.google.com/mail/answer/17101213?hl=en",
       "source": "hackernews",
-      "score": 470,
-      "author": "acossta",
-      "comments": 275,
-      "published": "2026-12-17T17:05:34+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=50938868",
-      "image_url": "https://assets.claude.com/cf14c0d1a64956bd9e98ebce5e1789946ed4b72b.jpg"
-    },
-    {
-      "title": "azakhary/humanoit: Open-source 3D character editor for body and face sculpting, strand-based hair grooming, garment design and animation.",
-      "url": "https://github.com/azakhary/humanoit",
-      "source": "github",
-      "score": 1619,
-      "author": "azakhary",
-      "comments": null,
-      "published": "2026-12-15T16:09:30+00:00",
-      "discussion_url": null,
-      "image_url": "https://opengraph.githubassets.com/1/azakhary/humanoit"
-    },
-    {
-      "title": "Congress found a guy they’re madder at than Jensen Huang",
-      "url": "https://www.theverge.com/policy/1058656/commerce-secretary-howard-lutnick-senate-hearing",
-      "source": "rss",
-      "score": 0,
-      "author": "Lauren Feiner",
-      "comments": null,
-      "published": "2026-12-17T21:56:23+00:00",
-      "discussion_url": null,
-      "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2309648226.jpg?quality=90&strip=all&crop=0,0,100,100"
-    },
-    {
-      "title": "1Password autofill leaked name, email and partial card numbers",
-      "url": "https://www.terra.security/blog/1leak-1password-autofill-leak",
-      "source": "hackernews",
-      "score": 305,
-      "author": "mkmk",
-      "comments": 148,
-      "published": "2026-12-17T17:43:42+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=50939439",
-      "image_url": "https://cdn.prod.website-files.com/69ae0fbab3042e626006d4c5/6ac637c1d7ec90ffc148695f_Rocks%201.png"
+      "score": 206,
+      "author": "nreece",
+      "comments": 93,
+      "published": "2026-12-17T06:42:36+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=50931799",
+      "image_url": null
     },
     {
       "title": "SirilLM/siri-llm: Siri 大模型：把 Siri 的通用问答和画图改成你自己的大模型",
       "url": "https://github.com/SirilLM/siri-llm",
       "source": "github",
-      "score": 1536,
+      "score": 1752,
       "author": "SirilLM",
       "comments": null,
       "published": "2026-12-16T14:01:50+00:00",
@@ -200,21 +200,21 @@
       "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2023/09/code-vulnerability-security-1000x648.jpg"
     },
     {
-      "title": "Keycloak authentication bypass/account takeover vulnerability",
-      "url": "https://nvd.nist.gov/vuln/detail/cve-2026-127227",
+      "title": "Mathocalypse Tracker",
+      "url": "https://defensesindepth.bio/mathocalypse-tracker/",
       "source": "hackernews",
-      "score": 257,
-      "author": "mahmoudimus",
-      "comments": 60,
-      "published": "2026-12-17T20:44:55+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=50942394",
-      "image_url": null
+      "score": 121,
+      "author": "frozenseven",
+      "comments": 88,
+      "published": "2026-12-18T00:33:39+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=50945279",
+      "image_url": "https://defensesindepth.bio/mathocalypse-tracker/preview.png"
     },
     {
       "title": "huami1314/Facet: iOS Wallet card face, status bar & system customization utility (iOS 16.0–27.3 RC)",
       "url": "https://github.com/huami1314/Facet",
       "source": "github",
-      "score": 1269,
+      "score": 1287,
       "author": "huami1314",
       "comments": null,
       "published": "2026-12-12T11:38:12+00:00",
@@ -233,26 +233,26 @@
       "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/02/GettyImages-2188662122-1024x648.jpg"
     },
     {
-      "title": "Magnolia, a free post-quantum CA operated in Europe",
-      "url": "https://blog.magnolia-ca.eu/hello/",
+      "title": "The Hacker News community in your city",
+      "url": "https://meet.hn",
       "source": "hackernews",
-      "score": 144,
-      "author": "toomuchtodo",
-      "comments": 15,
-      "published": "2026-12-17T20:30:57+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=50942178",
-      "image_url": "https://blog.magnolia-ca.eu/images/magnolia_hello.png"
+      "score": 112,
+      "author": "so-cal-schemer",
+      "comments": 28,
+      "published": "2026-12-18T04:55:30+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=50947153",
+      "image_url": "https://meet.hn/og-800-600.png"
     },
     {
-      "title": "zhenbai123/GPT-code-video-skills: GPT代码生成视频技能包（GPT、Claude、Gemini、Muse、豆包、千问、MiniMax 都适用）— 支持反推视频提示词与逆向拆解（融合 rea-video 源码），全量整合 662 个开源 AI 纯代码视频技能、10 大分类手册与零依赖本地脚本",
-      "url": "https://github.com/zhenbai123/GPT-code-video-skills",
+      "title": "nexu-io/opentv: 🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents (Claude Code, Codex, DeepSeek) with $0 local & 1/10-cost models. 🌍 Ship 1M-view & $100K dramas on ReelShort, DramaBox, ShortMax, PineDrama, 红果 & TikTok.",
+      "url": "https://github.com/nexu-io/opentv",
       "source": "github",
-      "score": 1073,
-      "author": "zhenbai123",
+      "score": 1194,
+      "author": "nexu-io",
       "comments": null,
-      "published": "2026-12-12T08:03:30+00:00",
+      "published": "2026-12-14T16:35:31+00:00",
       "discussion_url": null,
-      "image_url": "https://opengraph.githubassets.com/1/zhenbai123/GPT-code-video-skills"
+      "image_url": "https://opengraph.githubassets.com/1/nexu-io/opentv"
     },
     {
       "title": "Critical Windows vulnerability is under mass exploitation by a hacker free-for-all",
@@ -266,21 +266,21 @@
       "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2023/07/exploit-vulnerability-security-1.jpg"
     },
     {
-      "title": "Show HN: Kitten Red – compression ratios close to zlib -9, LZ4-like decode speed",
-      "url": "https://github.com/FedNazar/KittenRed",
+      "title": "Formally Verifying Signal's Security at the Machine-Code Level",
+      "url": "https://arxiv.org/abs/2612.26424",
       "source": "hackernews",
-      "score": 33,
-      "author": "FedNazar",
-      "comments": 7,
-      "published": "2026-12-17T22:46:15+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=50944081",
-      "image_url": "https://opengraph.githubassets.com/b80e0ab4eab4d9d0a89701404b7cb874d6325d90c92d3560093875436bb0fbf4/FedNazar/KittenRed"
+      "score": 47,
+      "author": "matt_d",
+      "comments": 13,
+      "published": "2026-12-18T02:53:49+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=50946331",
+      "image_url": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
     },
     {
       "title": "cayden970207/nb3-pixel-character-craft: Open-source Nano Banana 3 Agent Skill for true-pixel 2D game character sprites: 12 studio Style Starters + 100% CC0 2-Bone IK 8-dir Isometric & 4-dir Top-Down mannequins + lossless grid extractor & auto-mirror sheet assembler.",
       "url": "https://github.com/cayden970207/nb3-pixel-character-craft",
       "source": "github",
-      "score": 1066,
+      "score": 1100,
       "author": "cayden970207",
       "comments": null,
       "published": "2026-12-13T03:00:55+00:00",
@@ -299,26 +299,26 @@
       "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2213358269-1024x648.jpg"
     },
     {
-      "title": "Mathocalypse Tracker",
-      "url": "https://defensesindepth.bio/mathocalypse-tracker/",
+      "title": "Open-source ~30 MB Go alternative to OpenAI Skydive",
+      "url": "https://github.com/web-casa/divemakeup",
       "source": "hackernews",
-      "score": 17,
-      "author": "frozenseven",
-      "comments": 2,
-      "published": "2026-12-18T00:33:39+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=50945279",
-      "image_url": "https://defensesindepth.bio/mathocalypse-tracker/preview.png"
+      "score": 25,
+      "author": "bigwhite",
+      "comments": 6,
+      "published": "2026-12-18T05:30:04+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=50947359",
+      "image_url": "https://repository-images.githubusercontent.com/1500150563/21c6120e-1a23-463b-9e92-79cdfab78f07"
     },
     {
-      "title": "nexu-io/opentv: 🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents (Claude Code, Codex, DeepSeek) with $0 local & 1/10-cost models. 🌍 Ship 1M-view & $100K dramas on ReelShort, DramaBox, ShortMax, PineDrama, 红果 & TikTok.",
-      "url": "https://github.com/nexu-io/opentv",
+      "title": "zhenbai123/GPT-code-video-skills: GPT代码生成视频技能包（GPT、Claude、Gemini、Muse、豆包、千问、MiniMax 都适用）— 支持反推视频提示词与逆向拆解（融合 rea-video 源码），全量整合 662 个开源 AI 纯代码视频技能、10 大分类手册与零依赖本地脚本",
+      "url": "https://github.com/zhenbai123/GPT-code-video-skills",
       "source": "github",
-      "score": 1037,
-      "author": "nexu-io",
+      "score": 1095,
+      "author": "zhenbai123",
       "comments": null,
-      "published": "2026-12-14T16:35:31+00:00",
+      "published": "2026-12-12T08:03:30+00:00",
       "discussion_url": null,
-      "image_url": "https://opengraph.githubassets.com/1/nexu-io/opentv"
+      "image_url": "https://opengraph.githubassets.com/1/zhenbai123/GPT-code-video-skills"
     },
     {
       "title": "Microsoft president says AI models converse using \"language\" humans don't understand",
