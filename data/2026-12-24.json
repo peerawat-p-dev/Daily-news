@@ -5,9 +5,9 @@
       "title": "Shellvetica",
       "url": "https://eieio.games/shellvetica/",
       "source": "hackernews",
-      "score": 932,
+      "score": 1055,
       "author": "samwho",
-      "comments": 132,
+      "comments": 144,
       "published": "2026-12-23T17:13:48+00:00",
       "discussion_url": "https://news.ycombinator.com/item?id=51025885",
       "image_url": null
@@ -16,7 +16,7 @@
       "title": "the-shop/mitnc: MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
       "url": "https://github.com/the-shop/mitnc",
       "source": "github",
-      "score": 23507,
+      "score": 23697,
       "author": "the-shop",
       "comments": null,
       "published": "2026-12-19T13:24:49+00:00",
@@ -35,21 +35,21 @@
       "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/05/STKB355_SPACEX_C.jpg?quality=90&strip=all&crop=0,0,100,100"
     },
     {
-      "title": "Tell HN: OpenAI is nerfing their models too, even with Daybreak",
-      "url": "https://news.ycombinator.com/item?id=51027707",
+      "title": "We are entering the software singularity",
+      "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
       "source": "hackernews",
-      "score": 425,
-      "author": "stackghost",
-      "comments": 176,
-      "published": "2026-12-23T19:26:21+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=51027707",
+      "score": 630,
+      "author": "carnevalem",
+      "comments": 894,
+      "published": "2026-12-22T00:22:44+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=50999769",
       "image_url": null
     },
     {
       "title": "21ar/open-ui: A curated collection of real-world UI interactions, motion patterns, and design guides for designers and developers.",
       "url": "https://github.com/21ar/open-ui",
       "source": "github",
-      "score": 3650,
+      "score": 3810,
       "author": "21ar",
       "comments": null,
       "published": "2026-12-21T06:15:06+00:00",
@@ -68,21 +68,21 @@
       "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/HaP6QUwbsAAtafc.jpeg?quality=90&strip=all&crop=0,0,100,100"
     },
     {
-      "title": "We are entering the software singularity",
-      "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
+      "title": "Show HN: Tracking HN sentiment on AI labs and their models",
+      "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
       "source": "hackernews",
-      "score": 396,
-      "author": "carnevalem",
-      "comments": 561,
-      "published": "2026-12-22T00:22:44+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=50999769",
-      "image_url": null
+      "score": 412,
+      "author": "hubraumhugo",
+      "comments": 192,
+      "published": "2026-12-23T17:46:50+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=51026332",
+      "image_url": "https://www.adriankrebs.ch/_astro/hn-lab-sentiment.R3C1LzCI.png"
     },
     {
       "title": "Bndrwe/bob: A 3D modeling, lighting and rendering engine for AI agents. One 1.16 MB file, no dependencies.",
       "url": "https://github.com/Bndrwe/bob",
       "source": "github",
-      "score": 3518,
+      "score": 3600,
       "author": "Bndrwe",
       "comments": null,
       "published": "2026-12-18T20:56:48+00:00",
@@ -101,26 +101,26 @@
       "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25382590/S8___LIBRA_HERO_MARK_UPS___EN.jpg?quality=90&strip=all&crop=0,0,100,100"
     },
     {
-      "title": "Show HN: Tracking HN sentiment on AI labs and their models",
-      "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
+      "title": "Opus 5.6 passes Opus 5.5 as most condescending model",
+      "url": "https://micjm.com/blog/opus-5.6-most-condescending/",
       "source": "hackernews",
-      "score": 346,
-      "author": "hubraumhugo",
-      "comments": 164,
-      "published": "2026-12-23T17:46:50+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=51026332",
-      "image_url": "https://www.adriankrebs.ch/_astro/hn-lab-sentiment.R3C1LzCI.png"
+      "score": 405,
+      "author": "seizethecheese",
+      "comments": 205,
+      "published": "2026-12-23T23:53:32+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=51030873",
+      "image_url": null
     },
     {
-      "title": "khanhduytran0/3uFPSync: Standalone script to install 3uTools' FairPlay creds to device, allow permasigning of delisted apps",
-      "url": "https://github.com/khanhduytran0/3uFPSync",
+      "title": "PycKamil/skyfall: A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud.",
+      "url": "https://github.com/PycKamil/skyfall",
       "source": "github",
-      "score": 2089,
-      "author": "khanhduytran0",
+      "score": 2225,
+      "author": "PycKamil",
       "comments": null,
-      "published": "2026-12-19T10:07:18+00:00",
+      "published": "2026-12-19T22:45:06+00:00",
       "discussion_url": null,
-      "image_url": "https://opengraph.githubassets.com/1/khanhduytran0/3uFPSync"
+      "image_url": "https://opengraph.githubassets.com/1/PycKamil/skyfall"
     },
     {
       "title": "Samsung’s new stove will watch your pot so it doesn’t boil over",
@@ -134,26 +134,26 @@
       "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/samsung.jpg?quality=90&strip=all&crop=0,0,100,100"
     },
     {
-      "title": "Opus 5.6 passes Opus 5.5 as most condescending model",
-      "url": "https://micjm.com/blog/opus-5.6-most-condescending/",
+      "title": "A sonnet for another machine",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
       "source": "hackernews",
-      "score": 192,
-      "author": "seizethecheese",
-      "comments": 106,
-      "published": "2026-12-23T23:53:32+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=51030873",
-      "image_url": null
+      "score": 337,
+      "author": "frabjoused",
+      "comments": 343,
+      "published": "2026-12-24T02:13:48+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=51032133",
+      "image_url": "https://images.ctfassets.net/kftzwdyauwt9/5ruko0SDpbkDiAsQYB0iiu/9c0b3b6b1b53eaf3e156c00574593ecb/option-1-peach-violet-share-a-sonnet-for-another-machine.png?w=1600&h=900&fit=fill"
     },
     {
-      "title": "PycKamil/skyfall: A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud.",
-      "url": "https://github.com/PycKamil/skyfall",
+      "title": "khanhduytran0/3uFPSync: Standalone script to install 3uTools' FairPlay creds to device, allow permasigning of delisted apps",
+      "url": "https://github.com/khanhduytran0/3uFPSync",
       "source": "github",
-      "score": 1951,
-      "author": "PycKamil",
+      "score": 2109,
+      "author": "khanhduytran0",
       "comments": null,
-      "published": "2026-12-19T22:45:06+00:00",
+      "published": "2026-12-19T10:07:18+00:00",
       "discussion_url": null,
-      "image_url": "https://opengraph.githubassets.com/1/PycKamil/skyfall"
+      "image_url": "https://opengraph.githubassets.com/1/khanhduytran0/3uFPSync"
     },
     {
       "title": "Anthropic’s AI models could get better at evading oversight, safety researchers warn",
@@ -167,21 +167,21 @@
       "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/01/STK269_ANTHROPIC_2_C.jpg?quality=90&strip=all&crop=0,0,100,100"
     },
     {
-      "title": "Reverse-engineering a tiny 1980s chip that plays Christmas tunes (2021)",
-      "url": "http://www.righto.com/2021/12/reverse-engineering-tiny-1980s-chip.html",
+      "title": "Neon vs. Opus: we measured what benchmarks can't tell you",
+      "url": "https://devin.ai/blog/neon-vs-opus",
       "source": "hackernews",
-      "score": 135,
-      "author": "hasheddan",
-      "comments": 33,
-      "published": "2026-12-23T20:02:11+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=51028154",
-      "image_url": "https://lh3.googleusercontent.com/blogger_img_proxy/AEn0k_vbXvDHzVCqoaphUWgzrvC6q8R1oZXuo3IHo1svpYeZqmEF4qsCuuS9OktcAZr6pTUiJzMpMFG8yp-uj_JKKHlwXO1b2fs5SXOpmjRF-gmcus8X3rfVVA=w1200-h630-p-k-no-nu"
+      "score": 273,
+      "author": "gmays",
+      "comments": 94,
+      "published": "2026-12-23T23:51:07+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=51030851",
+      "image_url": "https://devin.ai/images/blog/neon-vs-opus/cover.jpg"
     },
     {
       "title": "Sudhendra/pretrain-index: Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP",
       "url": "https://github.com/Sudhendra/pretrain-index",
       "source": "github",
-      "score": 1773,
+      "score": 1782,
       "author": "Sudhendra",
       "comments": null,
       "published": "2026-12-19T21:14:14+00:00",
@@ -200,21 +200,21 @@
       "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2269291981-1024x648.jpg"
     },
     {
-      "title": "DEA Rule Permanently Allows Controlled Substance Prescribing via Telehealth",
-      "url": "https://jamanetwork.com/journals/jama/fullarticle/2858623?guestAccessKey=9a0a9bd3-955d-44ec-bdb5-300688ee473e",
+      "title": "The PalmPilot was a software wonderland–no app store required",
+      "url": "https://www.fastcompany.com/91648185/palmpilot-apps",
       "source": "hackernews",
-      "score": 107,
-      "author": "pavel_lishin",
-      "comments": 60,
-      "published": "2026-12-23T21:18:15+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=51029028",
+      "score": 108,
+      "author": "rbanffy",
+      "comments": 63,
+      "published": "2026-12-22T17:40:08+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=51010247",
       "image_url": null
     },
     {
       "title": "RitOnchain/opentick: Open-source TradingView alternative in one native binary, written in Anthropic's Rattle. 130 KB UI, ~8 MB RAM, 0 dependencies. No signup, no API keys.",
       "url": "https://github.com/RitOnchain/opentick",
       "source": "github",
-      "score": 1467,
+      "score": 1482,
       "author": "RitOnchain",
       "comments": null,
       "published": "2026-12-19T18:23:00+00:00",
@@ -233,26 +233,26 @@
       "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/data-theft-online-1152x648.jpg"
     },
     {
-      "title": "Neon vs. Opus: we measured what benchmarks can't tell you",
-      "url": "https://devin.ai/blog/neon-vs-opus",
+      "title": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB",
+      "url": "https://www.fermionresearch.com/research/neutrino-2/",
       "source": "hackernews",
-      "score": 84,
-      "author": "gmays",
-      "comments": 30,
-      "published": "2026-12-23T23:51:07+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=51030851",
-      "image_url": "https://devin.ai/images/blog/neon-vs-opus/cover.jpg"
+      "score": 95,
+      "author": "thrtythreeforty",
+      "comments": 7,
+      "published": "2026-12-24T06:01:58+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=51033885",
+      "image_url": "https://www.fermionresearch.com/images/og/neutrino-2-1200x630.jpg"
     },
     {
-      "title": "whstudio123/ChipCell: A single-chip LTE base station on ESP32-S31. One microcontroller authenticates a test SIM and serves a web page to a phone over 4G. Tested on iPhone 16 and vivo S17t in a shielded lab.",
-      "url": "https://github.com/whstudio123/ChipCell",
+      "title": "Taichu-AI/ZDTaichu5.1-4B: ZDTaichu5.1-4B: A Multimodal Foundation Model for Physical World Understanding and Long-Horizon Embodied Action",
+      "url": "https://github.com/Taichu-AI/ZDTaichu5.1-4B",
       "source": "github",
-      "score": 1075,
-      "author": "whstudio123",
+      "score": 1322,
+      "author": "Taichu-AI",
       "comments": null,
-      "published": "2026-12-21T10:00:52+00:00",
+      "published": "2026-12-18T15:11:56+00:00",
       "discussion_url": null,
-      "image_url": "https://opengraph.githubassets.com/1/whstudio123/ChipCell"
+      "image_url": "https://opengraph.githubassets.com/1/Taichu-AI/ZDTaichu5.1-4B"
     },
     {
       "title": "One of the most critical Windows vulnerabilities ever keeps getting hammered",
@@ -266,26 +266,26 @@
       "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2023/09/code-vulnerability-security-1000x648.jpg"
     },
     {
-      "title": "I Stand with ASML",
-      "url": "https://lithowar.com/stand-with-asml/",
+      "title": "ChromaType: Syntax Highlighting Baked into the Font",
+      "url": "https://paulirish.github.io/chromatype/",
       "source": "hackernews",
-      "score": 76,
-      "author": "anigbrowl",
-      "comments": 38,
-      "published": "2026-12-23T23:10:10+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=51030446",
-      "image_url": "https://lithowar.com/stand-with-asml/og-stand-with-asml.png"
+      "score": 30,
+      "author": "paulirish",
+      "comments": 4,
+      "published": "2026-12-23T00:25:44+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=51016384",
+      "image_url": "https://paulirish.github.io/chromatype/og-image.png?v=2"
     },
     {
-      "title": "qybaihe/skyphone: Talk to your Android phone: a single-binary Rust CLI that streams your phone screen to ChatGPT's Skydive realtime computer-use engine over WebRTC and executes voice or text commands in real time.",
-      "url": "https://github.com/qybaihe/skyphone",
+      "title": "whstudio123/ChipCell: A single-chip LTE base station on ESP32-S31. One microcontroller authenticates a test SIM and serves a web page to a phone over 4G. Tested on iPhone 16 and vivo S17t in a shielded lab.",
+      "url": "https://github.com/whstudio123/ChipCell",
       "source": "github",
-      "score": 984,
-      "author": "qybaihe",
+      "score": 1102,
+      "author": "whstudio123",
       "comments": null,
-      "published": "2026-12-20T16:38:28+00:00",
+      "published": "2026-12-21T10:00:52+00:00",
       "discussion_url": null,
-      "image_url": "https://opengraph.githubassets.com/1/qybaihe/skyphone"
+      "image_url": "https://opengraph.githubassets.com/1/whstudio123/ChipCell"
     },
     {
       "title": "VMware now requires “entitlement-verified logins” to access support articles",
@@ -299,26 +299,26 @@
       "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/02/GettyImages-2188662122-1024x648.jpg"
     },
     {
-      "title": "Nvidia Nemotron Dory2.0 4B: looped 4B competitive with Gemma 4 26B, Qwen 3.6 35B",
-      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "title": "New Inkling Interaction Model",
+      "url": "https://thinkingmachines.ai/news/inkling-interaction/",
       "source": "hackernews",
-      "score": 52,
-      "author": "nateb2022",
-      "comments": 16,
-      "published": "2026-12-24T00:49:37+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=51031390",
-      "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF.png"
+      "score": 12,
+      "author": "maxall4",
+      "comments": 1,
+      "published": "2026-12-22T19:03:56+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=51011477",
+      "image_url": "https://thinkingmachines.ai/news/inkling-interaction/images/cover-social.jpg"
     },
     {
-      "title": "soci-art/3uFPSync-iOS: 移植上游 3uFPSync，支持 aid 原生加密 IPA 与 3uTools c1f2 双通道安装，内置无线配对与回环。 Port of upstream 3uFPSync with aid native encrypted IPA + 3uTools c1f2 dual-channel install, on-device wireless pairing and built-in loopback.",
-      "url": "https://github.com/soci-art/3uFPSync-iOS",
+      "title": "qybaihe/skyphone: Talk to your Android phone: a single-binary Rust CLI that streams your phone screen to ChatGPT's Skydive realtime computer-use engine over WebRTC and executes voice or text commands in real time.",
+      "url": "https://github.com/qybaihe/skyphone",
       "source": "github",
-      "score": 976,
-      "author": "soci-art",
+      "score": 1017,
+      "author": "qybaihe",
       "comments": null,
-      "published": "2026-12-19T19:41:53+00:00",
+      "published": "2026-12-20T16:38:28+00:00",
       "discussion_url": null,
-      "image_url": "https://opengraph.githubassets.com/1/soci-art/3uFPSync-iOS"
+      "image_url": "https://opengraph.githubassets.com/1/qybaihe/skyphone"
     },
     {
       "title": "Critical Windows vulnerability is under mass exploitation by a hacker free-for-all",
