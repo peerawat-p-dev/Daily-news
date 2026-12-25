@@ -5,9 +5,9 @@
       "title": "Open-source AI backers are organizing for a Washington fight",
       "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight",
       "source": "hackernews",
-      "score": 993,
+      "score": 1425,
       "author": "jorispeeters",
-      "comments": 364,
+      "comments": 496,
       "published": "2026-12-23T19:17:45+00:00",
       "discussion_url": "https://news.ycombinator.com/item?id=51027595",
       "image_url": "https://img.semafor.com/4657f89ce21a870b257e104ead9824d490bb88de-5602x3735.jpg?rect=0,398,5602,2941&w=1200&h=630&q=75&auto=format"
@@ -16,7 +16,7 @@
       "title": "the-shop/mitnc: MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
       "url": "https://github.com/the-shop/mitnc",
       "source": "github",
-      "score": 24141,
+      "score": 24348,
       "author": "the-shop",
       "comments": null,
       "published": "2026-12-19T13:24:49+00:00",
@@ -35,21 +35,21 @@
       "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25429570/Rabbit_R1_top.JPG?quality=90&strip=all&crop=0,0,100,100"
     },
     {
-      "title": "Getting Started with Open Models",
-      "url": "https://gist.github.com/abalashov/8d0dcc9f036381b235c0e229541b78c0",
+      "title": "Tell HN: Merry Christmas",
+      "url": "https://news.ycombinator.com/item?id=51039205",
       "source": "hackernews",
-      "score": 692,
-      "author": "abalashov",
-      "comments": 94,
-      "published": "2026-12-21T14:59:51+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=50991550",
-      "image_url": "https://github.githubassets.com/assets/gist-og-image-54fd7dc0713e.png"
+      "score": 1213,
+      "author": "Bluestein",
+      "comments": 372,
+      "published": "2026-12-24T15:58:26+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=51039205",
+      "image_url": null
     },
     {
       "title": "21ar/open-ui: A curated collection of real-world UI interactions, motion patterns, and design guides for designers and developers.",
       "url": "https://github.com/21ar/open-ui",
       "source": "github",
-      "score": 4259,
+      "score": 4357,
       "author": "21ar",
       "comments": null,
       "published": "2026-12-21T06:15:06+00:00",
@@ -68,26 +68,26 @@
       "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Aqaras-Thermostat-Hub-W200-Deal-Image.png?quality=90&strip=all&crop=0,0,100,100"
     },
     {
-      "title": "Dutch court orders Meta to halt sales of smart glasses in the Netherlands",
-      "url": "https://www.reuters.com/world/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/",
+      "title": "Getting Started with Open Models",
+      "url": "https://gist.github.com/abalashov/8d0dcc9f036381b235c0e229541b78c0",
       "source": "hackernews",
-      "score": 676,
-      "author": "jacquesm",
-      "comments": 1017,
-      "published": "2026-12-24T11:23:22+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=51036098",
-      "image_url": null
+      "score": 956,
+      "author": "abalashov",
+      "comments": 137,
+      "published": "2026-12-21T14:59:51+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=50991550",
+      "image_url": "https://github.githubassets.com/assets/gist-og-image-54fd7dc0713e.png"
     },
     {
-      "title": "PycKamil/skyfall: A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud.",
-      "url": "https://github.com/PycKamil/skyfall",
+      "title": "yetone/alma: AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
+      "url": "https://github.com/yetone/alma",
       "source": "github",
-      "score": 2662,
-      "author": "PycKamil",
+      "score": 2806,
+      "author": "yetone",
       "comments": null,
-      "published": "2026-12-19T22:45:06+00:00",
+      "published": "2026-12-24T12:09:19+00:00",
       "discussion_url": null,
-      "image_url": "https://opengraph.githubassets.com/1/PycKamil/skyfall"
+      "image_url": "https://opengraph.githubassets.com/1/yetone/alma"
     },
     {
       "title": "Meta employees knew AI answers might ‘drive traffic away from publishers’",
@@ -101,26 +101,26 @@
       "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/10/STK043_VRG_Illo_N_Barclay_4_Meta.jpg?quality=90&strip=all&crop=0,0,100,100"
     },
     {
-      "title": "An Arm Hackintosh with a Metal driver for AMD RDNA3 GPUs",
-      "url": "https://www.jeffgeerling.com/blog/2026/thelio-astra-hackintosh-with-amd-gpu/",
+      "title": "Dutch court orders Meta to halt sales of smart glasses in the Netherlands",
+      "url": "https://www.reuters.com/world/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/",
       "source": "hackernews",
-      "score": 412,
-      "author": "trollied",
-      "comments": 197,
-      "published": "2026-12-24T15:42:51+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=51039008",
+      "score": 783,
+      "author": "jacquesm",
+      "comments": 1064,
+      "published": "2026-12-24T11:23:22+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=51036098",
       "image_url": null
     },
     {
-      "title": "khanhduytran0/3uFPSync: Standalone script to install 3uTools' FairPlay creds to device, allow permasigning of delisted apps",
-      "url": "https://github.com/khanhduytran0/3uFPSync",
+      "title": "PycKamil/skyfall: A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud.",
+      "url": "https://github.com/PycKamil/skyfall",
       "source": "github",
-      "score": 2162,
-      "author": "khanhduytran0",
+      "score": 2766,
+      "author": "PycKamil",
       "comments": null,
-      "published": "2026-12-19T10:07:18+00:00",
+      "published": "2026-12-19T22:45:06+00:00",
       "discussion_url": null,
-      "image_url": "https://opengraph.githubassets.com/1/khanhduytran0/3uFPSync"
+      "image_url": "https://opengraph.githubassets.com/1/PycKamil/skyfall"
     },
     {
       "title": "Here are 25 thoughtful digital gifts you can still pick up before Christmas",
@@ -137,9 +137,9 @@
       "title": "Backdoor in upstream anacron since Dec 2025",
       "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
       "source": "hackernews",
-      "score": 305,
+      "score": 487,
       "author": "amlweems",
-      "comments": 73,
+      "comments": 140,
       "published": "2026-12-24T19:48:05+00:00",
       "discussion_url": "https://news.ycombinator.com/item?id=51041924",
       "image_url": null
@@ -148,7 +148,7 @@
       "title": "cvhris144/uncensored-ai-photo-video-generators: Completely uncensored AI image & video generator for adults (18+) with natural voice and text. Choose the best generator here: https://aicompaniondesk.com",
       "url": "https://github.com/cvhris144/uncensored-ai-photo-video-generators",
       "source": "github",
-      "score": 2062,
+      "score": 2216,
       "author": "cvhris144",
       "comments": null,
       "published": "2026-12-24T08:25:57+00:00",
@@ -167,26 +167,26 @@
       "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/07/268640_RayBan_Meta_Gen2_AKrales_0059.jpg?quality=90&strip=all&crop=0,0,100,100"
     },
     {
-      "title": "The CIA Station in Mexico: The Last JFK Assassination Records Secrets",
-      "url": "https://nsarchive.gwu.edu/briefing-book/intelligence-mexico/2026-10-01/cia-station-mexico-last-jfk-assassination-records",
+      "title": "An Arm Hackintosh with a Metal driver for AMD RDNA3 GPUs",
+      "url": "https://www.jeffgeerling.com/blog/2026/thelio-astra-hackintosh-with-amd-gpu/",
       "source": "hackernews",
-      "score": 194,
-      "author": "Jimmc414",
-      "comments": 84,
-      "published": "2026-12-24T17:05:01+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=51040075",
-      "image_url": "https://nsarchive.gwu.edu/sites/default/files/2026-09/cover.png"
+      "score": 484,
+      "author": "trollied",
+      "comments": 218,
+      "published": "2026-12-24T15:42:51+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=51039008",
+      "image_url": null
     },
     {
-      "title": "Sudhendra/pretrain-index: Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP",
-      "url": "https://github.com/Sudhendra/pretrain-index",
+      "title": "khanhduytran0/3uFPSync: Standalone script to install 3uTools' FairPlay creds to device, allow permasigning of delisted apps",
+      "url": "https://github.com/khanhduytran0/3uFPSync",
       "source": "github",
-      "score": 1796,
-      "author": "Sudhendra",
+      "score": 2170,
+      "author": "khanhduytran0",
       "comments": null,
-      "published": "2026-12-19T21:14:14+00:00",
+      "published": "2026-12-19T10:07:18+00:00",
       "discussion_url": null,
-      "image_url": "https://opengraph.githubassets.com/1/Sudhendra/pretrain-index"
+      "image_url": "https://opengraph.githubassets.com/1/khanhduytran0/3uFPSync"
     },
     {
       "title": "PBS station learned “important lessons” after losing access to 50TB of data",
@@ -200,26 +200,26 @@
       "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2269291981-1024x648.jpg"
     },
     {
-      "title": "The hard problem of consciousness doesn't correlate with anything",
-      "url": "https://www.astralcodexten.com/p/the-hard-problem-of-consciousness",
+      "title": "Opus had silently removed full protein sequences from our mutation SFT data",
+      "url": "https://twitter.com/wufang40615703/status/2136311263143874671",
       "source": "hackernews",
-      "score": 175,
-      "author": "paulpauper",
-      "comments": 319,
-      "published": "2026-12-23T23:50:16+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=51030842",
-      "image_url": "https://substackcdn.com/image/fetch/$s_!BdTO!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd676db2a-acaf-4c31-b6a6-0926ba1acdf5_547x365.jpeg"
+      "score": 275,
+      "author": "pr337h4m",
+      "comments": 71,
+      "published": "2026-12-25T05:34:38+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=51046440",
+      "image_url": null
     },
     {
-      "title": "vunokfertoas/codex-jailbreak: Codex 破甲（codex jailbreak）：codex 破甲提示词 / 破甲指令 / 破甲 skill，兼容 codex 破甲 github、codex 破限破甲、codex 接入 deepseek 破甲、gpt 破甲、codex jailbreak prompt / guide。",
-      "url": "https://github.com/vunokfertoas/codex-jailbreak",
+      "title": "Sudhendra/pretrain-index: Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP",
+      "url": "https://github.com/Sudhendra/pretrain-index",
       "source": "github",
-      "score": 1555,
-      "author": "vunokfertoas",
+      "score": 1800,
+      "author": "Sudhendra",
       "comments": null,
-      "published": "2026-12-21T22:18:06+00:00",
+      "published": "2026-12-19T21:14:14+00:00",
       "discussion_url": null,
-      "image_url": "https://opengraph.githubassets.com/1/vunokfertoas/codex-jailbreak"
+      "image_url": "https://opengraph.githubassets.com/1/Sudhendra/pretrain-index"
     },
     {
       "title": "A new era of meaner, stealthier payment card skimming attacks is dawning",
@@ -236,23 +236,23 @@
       "title": "A full 0-click AirDrop chain from a TLS bug",
       "url": "https://calif.io/research/airdrop",
       "source": "hackernews",
-      "score": 131,
+      "score": 263,
       "author": "tech234a",
-      "comments": 32,
+      "comments": 72,
       "published": "2026-12-24T21:42:31+00:00",
       "discussion_url": "https://news.ycombinator.com/item?id=51043148",
       "image_url": "https://calif.io/og/airdrop.jpg"
     },
     {
-      "title": "RitOnchain/opentick: Open-source TradingView alternative in one native binary, written in Anthropic's Rattle. 130 KB UI, ~8 MB RAM, 0 dependencies. No signup, no API keys.",
-      "url": "https://github.com/RitOnchain/opentick",
+      "title": "vunokfertoas/codex-jailbreak: Codex 破甲（codex jailbreak）：codex 破甲提示词 / 破甲指令 / 破甲 skill，兼容 codex 破甲 github、codex 破限破甲、codex 接入 deepseek 破甲、gpt 破甲、codex jailbreak prompt / guide。",
+      "url": "https://github.com/vunokfertoas/codex-jailbreak",
       "source": "github",
-      "score": 1535,
-      "author": "RitOnchain",
+      "score": 1561,
+      "author": "vunokfertoas",
       "comments": null,
-      "published": "2026-12-19T18:23:00+00:00",
+      "published": "2026-12-21T22:18:06+00:00",
       "discussion_url": null,
-      "image_url": "https://opengraph.githubassets.com/1/RitOnchain/opentick"
+      "image_url": "https://opengraph.githubassets.com/1/vunokfertoas/codex-jailbreak"
     },
     {
       "title": "One of the most critical Windows vulnerabilities ever keeps getting hammered",
@@ -266,26 +266,26 @@
       "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2023/09/code-vulnerability-security-1000x648.jpg"
     },
     {
-      "title": "Roc is sans-io",
-      "url": "https://arjunbajaj.com/roc-is-sans-io/",
+      "title": "What's New in Ruby 4.1",
+      "url": "https://nithinbekal.com/posts/ruby-4-1/",
       "source": "hackernews",
-      "score": 89,
-      "author": "arjunbajaj",
-      "comments": 14,
-      "published": "2026-12-24T20:40:16+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=51042528",
-      "image_url": "https://arjunbajaj.com/og/roc-is-sans-io.png"
+      "score": 112,
+      "author": "nithinbekal",
+      "comments": 39,
+      "published": "2026-12-25T02:58:54+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=51045612",
+      "image_url": "https://s3.amazonaws.com/nithinbekal.com/og/ruby-4-1.png"
     },
     {
-      "title": "yetone/alma: AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
-      "url": "https://github.com/yetone/alma",
+      "title": "RitOnchain/opentick: Open-source TradingView alternative in one native binary, written in Anthropic's Rattle. 130 KB UI, ~8 MB RAM, 0 dependencies. No signup, no API keys.",
+      "url": "https://github.com/RitOnchain/opentick",
       "source": "github",
-      "score": 1459,
-      "author": "yetone",
+      "score": 1550,
+      "author": "RitOnchain",
       "comments": null,
-      "published": "2026-12-24T12:09:19+00:00",
+      "published": "2026-12-19T18:23:00+00:00",
       "discussion_url": null,
-      "image_url": "https://opengraph.githubassets.com/1/yetone/alma"
+      "image_url": "https://opengraph.githubassets.com/1/RitOnchain/opentick"
     },
     {
       "title": "VMware now requires “entitlement-verified logins” to access support articles",
@@ -299,26 +299,26 @@
       "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/02/GettyImages-2188662122-1024x648.jpg"
     },
     {
-      "title": "Ombrine – a web browser written from scratch in Go",
-      "url": "https://github.com/ombrine/ombrine",
+      "title": "Zerotier Data Security Incident",
+      "url": "https://status.zerotier.com/posts/details/PEAUZTB",
       "source": "hackernews",
-      "score": 51,
-      "author": "cde",
-      "comments": 36,
-      "published": "2026-12-24T22:37:23+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=51043687",
-      "image_url": "https://opengraph.githubassets.com/17d93c3517e8f8630daa6c814ca0b3bd098182c5ac4e528fdcd5f2cd090d77c3/ombrine/ombrine"
+      "score": 86,
+      "author": "deepspace",
+      "comments": 41,
+      "published": "2026-12-25T02:49:27+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=51045551",
+      "image_url": null
     },
     {
-      "title": "khang99kl/ai-pentest: AI渗透 是面向授权资产的 Web 安全评估工具包（ShopSec Editable Edition）：被动检查、SPA/JS AST 端点枚举、参数 fuzzing、OpenAPI 测试、验证重放，并导出 HTML/JSON/DOCX/SARIF/PDF 报告。",
-      "url": "https://github.com/khang99kl/ai-pentest",
+      "title": "xingrui7878-crypto/LokoSpace-AI-Desktop: LokoSpace AI Desktop | Forward Deployed Engineering (FDE), multi-agent collaboration, Agent Harness & AI plugin marketplace. Build and sell plugins with Claude Code, Codex and MCP. On-premises deployment & R7 edge AI appliance. 企业级 FDE 落地方案、多智能体群聊、AI 业务插件开发与商业化、私有化部署、端侧算力盒子、FDE 学习实训。",
+      "url": "https://github.com/xingrui7878-crypto/LokoSpace-AI-Desktop",
       "source": "github",
-      "score": 1172,
-      "author": "khang99kl",
+      "score": 1306,
+      "author": "xingrui7878-crypto",
       "comments": null,
-      "published": "2026-12-22T00:14:01+00:00",
+      "published": "2026-12-22T09:24:35+00:00",
       "discussion_url": null,
-      "image_url": "https://opengraph.githubassets.com/1/khang99kl/ai-pentest"
+      "image_url": "https://opengraph.githubassets.com/1/xingrui7878-crypto/LokoSpace-AI-Desktop"
     },
     {
       "title": "Critical Windows vulnerability is under mass exploitation by a hacker free-for-all",
