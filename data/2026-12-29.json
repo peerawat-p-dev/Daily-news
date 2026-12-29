@@ -2,21 +2,21 @@
   "date": "2026-12-29",
   "articles": [
     {
-      "title": "Time to DeClaude",
-      "url": "https://de-claude.net/",
+      "title": "Claymation with Three.js",
+      "url": "https://github.com/fournarin/claymation",
       "source": "hackernews",
-      "score": 1386,
-      "author": "hdjY28",
-      "comments": 306,
-      "published": "2026-12-28T20:36:07+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=51093837",
-      "image_url": "https://de-claude.net/art/cover.jpg"
+      "score": 798,
+      "author": "_doctor_love",
+      "comments": 137,
+      "published": "2026-12-28T16:52:49+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=51090336",
+      "image_url": "https://repository-images.githubusercontent.com/1492355998/c19f4932-8d42-43ad-aeaa-0de4e45ad043"
     },
     {
       "title": "fursonek/smooth: A bar, home panel, Start and window switcher for Windows 11, written in Rust",
       "url": "https://github.com/fursonek/smooth",
       "source": "github",
-      "score": 10871,
+      "score": 11181,
       "author": "fursonek",
       "comments": null,
       "published": "2026-12-24T22:29:12+00:00",
@@ -35,21 +35,21 @@
       "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/applewatchseries12deals.webp?quality=90&strip=all&crop=0,0,100,100"
     },
     {
-      "title": "Check if Claude Desktop's hidden device check ran on your computer",
-      "url": "https://github.com/LayoutXML/Umber-Finch-check",
+      "title": "Major breach of Ansible's official registry",
+      "url": "https://lava.security/blog/ansible-galaxy-compromise",
       "source": "hackernews",
-      "score": 775,
-      "author": "prototo3",
-      "comments": 272,
-      "published": "2026-12-28T20:36:56+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=51093851",
-      "image_url": "https://opengraph.githubassets.com/8c8ca6fc9645983be3b5a2bb11b34bf54378125f6dacc7593f8563f04beb85a8/LayoutXML/Umber-Finch-check"
+      "score": 548,
+      "author": "geerlingguy",
+      "comments": 142,
+      "published": "2026-12-28T17:00:54+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=51090466",
+      "image_url": "https://www.datocms-assets.com/235501/1798470377-lava-blog-brand_gemini-3-nano-banana-pro-2026-12-28_15-06-06.png?w=1200&h=630&fit=crop&auto=format"
     },
     {
       "title": "yetone/alma: AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
       "url": "https://github.com/yetone/alma",
       "source": "github",
-      "score": 7771,
+      "score": 7879,
       "author": "yetone",
       "comments": null,
       "published": "2026-12-24T12:09:19+00:00",
@@ -68,21 +68,21 @@
       "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/23318433/akrales_220309_4977_0182.jpg?quality=90&strip=all&crop=0,0,100,100"
     },
     {
-      "title": "Claymation with Three.js",
-      "url": "https://github.com/fournarin/claymation",
+      "title": "The Mind of a DeepSeek Engineer",
+      "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
       "source": "hackernews",
-      "score": 697,
-      "author": "_doctor_love",
-      "comments": 118,
-      "published": "2026-12-28T16:52:49+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=51090336",
-      "image_url": "https://repository-images.githubusercontent.com/1492355998/c19f4932-8d42-43ad-aeaa-0de4e45ad043"
+      "score": 538,
+      "author": "airhangerf15",
+      "comments": 264,
+      "published": "2026-12-28T19:51:59+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=51093131",
+      "image_url": "https://substackcdn.com/image/fetch/$s_!hnek!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9dcc0f43-e1dc-4c39-a4ba-023c3bf7cc59_1354x676.png"
     },
     {
       "title": "anomalyco/bloodshot: A code-first film studio written in Blood",
       "url": "https://github.com/anomalyco/bloodshot",
       "source": "github",
-      "score": 6056,
+      "score": 6276,
       "author": "anomalyco",
       "comments": null,
       "published": "2026-12-25T22:13:37+00:00",
@@ -101,21 +101,21 @@
       "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2310719563.jpg?quality=90&strip=all&crop=0,0,100,100"
     },
     {
-      "title": "Linux man-pages are no longer maintained due to lack of funding",
-      "url": "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/",
+      "title": "Removing a fraud prevention test from Claude",
+      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
       "source": "hackernews",
-      "score": 684,
-      "author": "LawnGnome",
-      "comments": 331,
-      "published": "2026-12-28T20:16:25+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=51093501",
-      "image_url": null
+      "score": 486,
+      "author": "matthieu_bl",
+      "comments": 332,
+      "published": "2026-12-29T01:18:53+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=51097445",
+      "image_url": "https://downloads.intercomcdn.com/i/o/lupk8zyo/792494/717b10d3ebd874823db64841659b/76f3062d78ebbb04863fb1de3ef9cca0.png"
     },
     {
       "title": "context-dot-dev/blood-browser: A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file",
       "url": "https://github.com/context-dot-dev/blood-browser",
       "source": "github",
-      "score": 4357,
+      "score": 4495,
       "author": "context-dot-dev",
       "comments": null,
       "published": "2026-12-25T22:36:33+00:00",
@@ -134,21 +134,21 @@
       "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/LR6B7300.jpeg?quality=90&strip=all&crop=0,0,100,100"
     },
     {
-      "title": "Major breach of Ansible's official registry",
-      "url": "https://lava.security/blog/ansible-galaxy-compromise",
+      "title": "What will enter the public domain in 2027?",
+      "url": "https://publicdomainreview.org/features/entering-the-public-domain/2027/",
       "source": "hackernews",
-      "score": 482,
-      "author": "geerlingguy",
-      "comments": 117,
-      "published": "2026-12-28T17:00:54+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=51090466",
-      "image_url": "https://www.datocms-assets.com/235501/1798470377-lava-blog-brand_gemini-3-nano-banana-pro-2026-12-28_15-06-06.png?w=1200&h=630&fit=crop&auto=format"
+      "score": 432,
+      "author": "ChrisArchitect",
+      "comments": 124,
+      "published": "2026-12-28T19:39:32+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=51092981",
+      "image_url": "https://pdr-assets.b-cdn.net/features/countdown/2027/2027-opengraph.jpg"
     },
     {
       "title": "User-fpj/-NSFW-AI-Image-Video-Generator:  2026 reviews and comparisons of AI companions, NSFW chat, and AI image and AI video generator platforms. Explore features, pricing, output quality, privacy controls, and limitations to find the right service. Full guides: https://aicompaniondesk.com/",
       "url": "https://github.com/User-fpj/-NSFW-AI-Image-Video-Generator",
       "source": "github",
-      "score": 2812,
+      "score": 3013,
       "author": "User-fpj",
       "comments": null,
       "published": "2026-12-26T18:25:56+00:00",
@@ -167,21 +167,21 @@
       "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2023/04/getty-security-illustration-1152x648.jpg"
     },
     {
-      "title": "The Mind of a DeepSeek Engineer",
-      "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
+      "title": "The recovery of the Morris Worm's original source code, after 38 years",
+      "url": "https://www.stratosphereips.org/blog/2026/12/26/hunting-for-the-worm",
       "source": "hackernews",
-      "score": 354,
-      "author": "airhangerf15",
-      "comments": 196,
-      "published": "2026-12-28T19:51:59+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=51093131",
-      "image_url": "https://substackcdn.com/image/fetch/$s_!hnek!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9dcc0f43-e1dc-4c39-a4ba-023c3bf7cc59_1354x676.png"
+      "score": 199,
+      "author": "WaluigiBSOD",
+      "comments": 39,
+      "published": "2026-12-28T22:13:22+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=51095312",
+      "image_url": "http://static1.squarespace.com/static/5a01100f692ebe0459a1859f/5a01202be2c48324aeddc117/6b2ffabc29f7a7102129a8d5/1798488052596/simulation-1in7-vs-0in7.gif?format=1500w"
     },
     {
       "title": "LiteLoaderCC/LiteloaderCC: 轻量简洁的Claude Code桌面端插件框架，内置反检测插件。Fuck Claude! (╬▔皿▔)╯",
       "url": "https://github.com/LiteLoaderCC/LiteloaderCC",
       "source": "github",
-      "score": 2594,
+      "score": 2764,
       "author": "LiteLoaderCC",
       "comments": null,
       "published": "2026-12-23T04:35:10+00:00",
@@ -200,26 +200,26 @@
       "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STK_414_AI_CHATBOT_R2_CVirginia_C.jpg?quality=90&strip=all&crop=0,0,100,100"
     },
     {
-      "title": "What will enter the public domain in 2027?",
-      "url": "https://publicdomainreview.org/features/entering-the-public-domain/2027/",
+      "title": "OpenRouter for Uncensored Models",
+      "url": "https://openuncensored.com",
       "source": "hackernews",
-      "score": 343,
-      "author": "ChrisArchitect",
-      "comments": 111,
-      "published": "2026-12-28T19:39:32+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=51092981",
-      "image_url": "https://pdr-assets.b-cdn.net/features/countdown/2027/2027-opengraph.jpg"
+      "score": 197,
+      "author": "mmh0000",
+      "comments": 88,
+      "published": "2026-12-29T01:30:04+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=51097527",
+      "image_url": "https://openuncensored.com/opengraph-image?9607a8cd821d50a5"
     },
     {
-      "title": "canaone-ca/canada-one: Explore nine mini apps for life in Canada, with English and Russian guides to transit, weather and local services.",
-      "url": "https://github.com/canaone-ca/canada-one",
+      "title": "rysana-os/ftlc: FTLC is a C and C++ compiler",
+      "url": "https://github.com/rysana-os/ftlc",
       "source": "github",
-      "score": 1958,
-      "author": "canaone-ca",
+      "score": 1964,
+      "author": "rysana-os",
       "comments": null,
-      "published": "2026-12-24T10:10:00+00:00",
+      "published": "2026-12-25T16:00:50+00:00",
       "discussion_url": null,
-      "image_url": "https://opengraph.githubassets.com/1/canaone-ca/canada-one"
+      "image_url": "https://opengraph.githubassets.com/1/rysana-os/ftlc"
     },
     {
       "title": "PBS station learned “important lessons” after losing access to 50TB of data",
@@ -233,26 +233,26 @@
       "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2269291981-1024x648.jpg"
     },
     {
-      "title": "The recovery of the Morris Worm's original source code, after 38 years",
-      "url": "https://www.stratosphereips.org/blog/2026/12/26/hunting-for-the-worm",
+      "title": "Humane",
+      "url": "https://www.yanirnulman.com/humane",
       "source": "hackernews",
-      "score": 141,
-      "author": "WaluigiBSOD",
-      "comments": 25,
-      "published": "2026-12-28T22:13:22+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=51095312",
-      "image_url": "http://static1.squarespace.com/static/5a01100f692ebe0459a1859f/5a01202be2c48324aeddc117/6b2ffabc29f7a7102129a8d5/1798488052596/simulation-1in7-vs-0in7.gif?format=1500w"
+      "score": 191,
+      "author": "jxmorris12",
+      "comments": 74,
+      "published": "2026-12-29T01:13:50+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=51097400",
+      "image_url": "https://www.yanirnulman.com/og/humane.png"
     },
     {
-      "title": "rysana-os/ftlc: FTLC is a C and C++ compiler",
-      "url": "https://github.com/rysana-os/ftlc",
+      "title": "canaone-ca/canada-one: Explore nine mini apps for life in Canada, with English and Russian guides to transit, weather and local services.",
+      "url": "https://github.com/canaone-ca/canada-one",
       "source": "github",
-      "score": 1947,
-      "author": "rysana-os",
+      "score": 1958,
+      "author": "canaone-ca",
       "comments": null,
-      "published": "2026-12-25T16:00:50+00:00",
+      "published": "2026-12-24T10:10:00+00:00",
       "discussion_url": null,
-      "image_url": "https://opengraph.githubassets.com/1/rysana-os/ftlc"
+      "image_url": "https://opengraph.githubassets.com/1/canaone-ca/canada-one"
     },
     {
       "title": "A new era of meaner, stealthier payment card skimming attacks is dawning",
@@ -266,21 +266,21 @@
       "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/data-theft-online-1152x648.jpg"
     },
     {
-      "title": "Humane",
-      "url": "https://www.yanirnulman.com/humane",
+      "title": "NetBSD: The operating system that refuses to retire",
+      "url": "https://yespress.io/netbsd",
       "source": "hackernews",
-      "score": 57,
-      "author": "jxmorris12",
-      "comments": 23,
-      "published": "2026-12-29T01:13:50+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=51097400",
-      "image_url": "https://www.yanirnulman.com/og/humane.png"
+      "score": 66,
+      "author": "jaypatelani",
+      "comments": 29,
+      "published": "2026-12-27T08:02:30+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=51071582",
+      "image_url": null
     },
     {
       "title": "everettjf/PocketNT: Run Windows programs on Android without a virtual machine: ARM64 natively, x64 and 32-bit x86 with Windows' own translator. A user-mode NT kernel.",
       "url": "https://github.com/everettjf/PocketNT",
       "source": "github",
-      "score": 1789,
+      "score": 1890,
       "author": "everettjf",
       "comments": null,
       "published": "2026-12-26T01:02:34+00:00",
@@ -299,21 +299,21 @@
       "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2023/09/code-vulnerability-security-1000x648.jpg"
     },
     {
-      "title": "OpenRouter for Uncensored Models",
-      "url": "https://openuncensored.com",
+      "title": "rm -rf /usr (2011)",
+      "url": "https://github.com/MrMEEE/bumblebee-Old-and-abbandoned/issues/123",
       "source": "hackernews",
-      "score": 34,
-      "author": "mmh0000",
-      "comments": 14,
-      "published": "2026-12-29T01:30:04+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=51097527",
-      "image_url": "https://openuncensored.com/opengraph-image?9607a8cd821d50a5"
+      "score": 56,
+      "author": "frostbyte64",
+      "comments": 11,
+      "published": "2026-12-29T05:28:12+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=51099356",
+      "image_url": "https://opengraph.githubassets.com/c26e870b872fa10d719061322b909ce9244ea26efea0c4069d2600f436438cdc/MrMEEE/bumblebee-Old-and-abbandoned/issues/123"
     },
     {
       "title": "brocketdesign/cat-cursor: Your Mac's pointer, replaced by an animated cat (or fox, or bunny). Make your own style.",
       "url": "https://github.com/brocketdesign/cat-cursor",
       "source": "github",
-      "score": 1517,
+      "score": 1562,
       "author": "brocketdesign",
       "comments": null,
       "published": "2026-12-25T02:53:11+00:00",
