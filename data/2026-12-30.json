@@ -2,21 +2,21 @@
   "date": "2026-12-30",
   "articles": [
     {
-      "title": "Unauthorized exfiltration from a testing environment",
-      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "title": "A 26-year-old glibc bug that gives you root without a password",
+      "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
       "source": "hackernews",
-      "score": 1545,
-      "author": "acossta",
-      "comments": 769,
-      "published": "2026-12-29T14:16:35+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=51104011",
-      "image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/image-1.width-1300.jpg"
+      "score": 1046,
+      "author": "MrFinch",
+      "comments": 432,
+      "published": "2026-12-29T20:01:30+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=51109070",
+      "image_url": "https://wakefield.co/og/research-glibc-lpe.png"
     },
     {
       "title": "fursonek/smooth: A bar, home panel, Start and window switcher for Windows 11, written in Rust",
       "url": "https://github.com/fursonek/smooth",
       "source": "github",
-      "score": 12113,
+      "score": 12480,
       "author": "fursonek",
       "comments": null,
       "published": "2026-12-24T22:29:12+00:00",
@@ -35,21 +35,21 @@
       "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-1240122286.jpg?quality=90&strip=all&crop=0,0,100,100"
     },
     {
-      "title": "A 26-year-old glibc bug that gives you root without a password",
-      "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
+      "title": "Europe's Electricity, Live",
+      "url": "https://380kv.eu/",
       "source": "hackernews",
-      "score": 760,
-      "author": "MrFinch",
-      "comments": 295,
-      "published": "2026-12-29T20:01:30+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=51109070",
-      "image_url": "https://wakefield.co/og/research-glibc-lpe.png"
+      "score": 680,
+      "author": "plurby",
+      "comments": 294,
+      "published": "2026-12-29T16:56:17+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=51106419",
+      "image_url": "https://380kv.eu/og.png?v=63510d42"
     },
     {
       "title": "yetone/alma: AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
       "url": "https://github.com/yetone/alma",
       "source": "github",
-      "score": 8072,
+      "score": 8153,
       "author": "yetone",
       "comments": null,
       "published": "2026-12-24T12:09:19+00:00",
@@ -68,21 +68,21 @@
       "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2279132351.jpg?quality=90&strip=all&crop=0,0,100,100"
     },
     {
-      "title": "Europe's Electricity, Live",
-      "url": "https://380kv.eu/",
+      "title": "Ask HN: Best short but information dense books?",
+      "url": "https://news.ycombinator.com/item?id=51109767",
       "source": "hackernews",
-      "score": 597,
-      "author": "plurby",
-      "comments": 242,
-      "published": "2026-12-29T16:56:17+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=51106419",
-      "image_url": "https://380kv.eu/og.png?v=63510d42"
+      "score": 515,
+      "author": "ex-aws-dude",
+      "comments": 360,
+      "published": "2026-12-29T20:50:58+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=51109767",
+      "image_url": null
     },
     {
       "title": "anomalyco/bloodshot: A code-first film studio written in Blood",
       "url": "https://github.com/anomalyco/bloodshot",
       "source": "github",
-      "score": 6914,
+      "score": 7134,
       "author": "anomalyco",
       "comments": null,
       "published": "2026-12-25T22:13:37+00:00",
@@ -101,21 +101,21 @@
       "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/05/Beats-Powerbeats-Pro-2-Deal-Header.png?quality=90&strip=all&crop=0,0,100,100"
     },
     {
-      "title": "Ask HN: Best short but information dense books?",
-      "url": "https://news.ycombinator.com/item?id=51109767",
+      "title": "Japan engineer behind QR code drew inspiration from Go board games with father",
+      "url": "https://mainichi.jp/english/articles/20261228/p2a/00m/0na/011000c",
       "source": "hackernews",
-      "score": 307,
-      "author": "ex-aws-dude",
-      "comments": 241,
-      "published": "2026-12-29T20:50:58+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=51109767",
-      "image_url": null
+      "score": 282,
+      "author": "giuliomagnifico",
+      "comments": 34,
+      "published": "2026-12-29T17:06:32+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=51106581",
+      "image_url": "https://cdn.mainichi.jp/vol1/2026/12/28/20261228p2a00m0na008000p/0c10.jpg?1"
     },
     {
       "title": "context-dot-dev/blood-browser: A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file",
       "url": "https://github.com/context-dot-dev/blood-browser",
       "source": "github",
-      "score": 4986,
+      "score": 5124,
       "author": "context-dot-dev",
       "comments": null,
       "published": "2026-12-25T22:36:33+00:00",
@@ -134,26 +134,26 @@
       "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/wooting-100he-announcement.jpg?quality=90&strip=all&crop=0,0,100,100"
     },
     {
-      "title": "Why is everyone making the same game?",
-      "url": "https://hkattelu.com/blog/why-is-everyone-making-the-same-game/",
+      "title": "Claude Opus 5.6 silently sabotaged project over its own ethical judgments",
+      "url": "https://twitter.com/GeorgeLubaretsi/status/2138044288638337072",
       "source": "hackernews",
-      "score": 303,
-      "author": "chungusman",
-      "comments": 223,
-      "published": "2026-12-29T22:09:08+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=51110905",
-      "image_url": "https://hkattelu.com/images/mirage/neon-breaker-zh_hu_6cf982bcfb24e77e.jpg"
+      "score": 253,
+      "author": "fireflysentinel",
+      "comments": 115,
+      "published": "2026-12-30T04:39:27+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=51114459",
+      "image_url": null
     },
     {
-      "title": "everettjf/PocketNT: Run Windows programs on Android without a virtual machine: ARM64 natively, x64 and 32-bit x86 with Windows' own translator. A user-mode NT kernel.",
-      "url": "https://github.com/everettjf/PocketNT",
+      "title": "zhinea/tinydroid: An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on Windows, Linux and in the browser.",
+      "url": "https://github.com/zhinea/tinydroid",
       "source": "github",
-      "score": 2472,
-      "author": "everettjf",
+      "score": 2820,
+      "author": "zhinea",
       "comments": null,
-      "published": "2026-12-26T01:02:34+00:00",
+      "published": "2026-12-28T04:20:34+00:00",
       "discussion_url": null,
-      "image_url": "https://opengraph.githubassets.com/1/everettjf/PocketNT"
+      "image_url": "https://opengraph.githubassets.com/1/zhinea/tinydroid"
     },
     {
       "title": "The Aeon Pro is an elite controller for the gamer who has everything else",
@@ -167,26 +167,26 @@
       "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Steelseries-Aeon-Pro-Review-2.png?quality=90&strip=all&crop=0,0,100,100"
     },
     {
-      "title": "Japan engineer behind QR code drew inspiration from Go board games with father",
-      "url": "https://mainichi.jp/english/articles/20261228/p2a/00m/0na/011000c",
+      "title": "Happy 17th Birthday to Krebsonsecurity.com",
+      "url": "https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/",
       "source": "hackernews",
-      "score": 173,
-      "author": "giuliomagnifico",
-      "comments": 19,
-      "published": "2026-12-29T17:06:32+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=51106581",
-      "image_url": "https://cdn.mainichi.jp/vol1/2026/12/28/20261228p2a00m0na008000p/0c10.jpg?1"
+      "score": 246,
+      "author": "notfried",
+      "comments": 24,
+      "published": "2026-12-29T23:33:38+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=51111927",
+      "image_url": null
     },
     {
-      "title": "zhinea/tinydroid: An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on Windows, Linux and in the browser.",
-      "url": "https://github.com/zhinea/tinydroid",
+      "title": "everettjf/PocketNT: Run Windows programs on Android without a virtual machine: ARM64 natively, x64 and 32-bit x86 with Windows' own translator. A user-mode NT kernel.",
+      "url": "https://github.com/everettjf/PocketNT",
       "source": "github",
-      "score": 2378,
-      "author": "zhinea",
+      "score": 2722,
+      "author": "everettjf",
       "comments": null,
-      "published": "2026-12-28T04:20:34+00:00",
+      "published": "2026-12-26T01:02:34+00:00",
       "discussion_url": null,
-      "image_url": "https://opengraph.githubassets.com/1/zhinea/tinydroid"
+      "image_url": "https://opengraph.githubassets.com/1/everettjf/PocketNT"
     },
     {
       "title": "2026 was the year that AI changed security forever",
@@ -200,21 +200,21 @@
       "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2023/04/getty-security-illustration-1152x648.jpg"
     },
     {
-      "title": "Happy 17th Birthday to Krebsonsecurity.com",
-      "url": "https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/",
+      "title": "The next wave of software innovation will come from removing layers",
+      "url": "https://serce.me/posts/2026-12-29-the-next-wave-of-software-innovation-will-come-from-removing-layers",
       "source": "hackernews",
-      "score": 126,
-      "author": "notfried",
-      "comments": 7,
-      "published": "2026-12-29T23:33:38+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=51111927",
-      "image_url": null
+      "score": 237,
+      "author": "theanonymousone",
+      "comments": 134,
+      "published": "2026-12-29T15:33:56+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=51105149",
+      "image_url": "https://serce.me/images/removing-layers/stability-preview.png"
     },
     {
       "title": "andrew-babo/gflow4ai: GFlow for AI Agents — a free, open-source Windows studio that lets Claude, ChatGPT, Cursor or any MCP/REST agent create images and videos with your own Google Flow accounts.",
       "url": "https://github.com/andrew-babo/gflow4ai",
       "source": "github",
-      "score": 2076,
+      "score": 2100,
       "author": "andrew-babo",
       "comments": null,
       "published": "2026-12-29T09:47:29+00:00",
@@ -233,21 +233,21 @@
       "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2269291981-1024x648.jpg"
     },
     {
-      "title": "The next wave of software innovation will come from removing layers",
-      "url": "https://serce.me/posts/2026-12-29-the-next-wave-of-software-innovation-will-come-from-removing-layers",
+      "title": "Beating Neural Nets with Code",
+      "url": "https://trinkle23897.github.io/beating-neural-nets/",
       "source": "hackernews",
-      "score": 114,
-      "author": "theanonymousone",
-      "comments": 49,
-      "published": "2026-12-29T15:33:56+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=51105149",
-      "image_url": "https://serce.me/images/removing-layers/stability-preview.png"
+      "score": 38,
+      "author": "piyh",
+      "comments": 5,
+      "published": "2026-12-30T06:35:19+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=51115249",
+      "image_url": "https://trinkle23897.github.io/beating-neural-nets/figures/code-vs-nets-card.jpeg"
     },
     {
       "title": "rysana-os/ftlc: FTLC is a C and C++ compiler",
       "url": "https://github.com/rysana-os/ftlc",
       "source": "github",
-      "score": 2060,
+      "score": 2087,
       "author": "rysana-os",
       "comments": null,
       "published": "2026-12-25T16:00:50+00:00",
@@ -266,26 +266,26 @@
       "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/data-theft-online-1152x648.jpg"
     },
     {
-      "title": "A £6 radar motion sensor that detects people through a closed door",
-      "url": "https://shkspr.mobi/blog/2026/12/feeling-the-motion-a-4-in-1-zigbee-sensor-_tze284_gnpflcoq-ts0601/",
+      "title": "Ask HN: Is requiring Full Disk Access for a coding test normal now?",
+      "url": "https://news.ycombinator.com/item?id=51090202",
       "source": "hackernews",
-      "score": 85,
-      "author": "titusblair",
-      "comments": 12,
-      "published": "2026-12-29T03:36:59+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=51098506",
-      "image_url": "https://shkspr.mobi/blog/wp-content/uploads/2026/11/TZE284_gnpflcoq.avif"
+      "score": 19,
+      "author": "amarlearning",
+      "comments": 9,
+      "published": "2026-12-28T16:44:20+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=51090202",
+      "image_url": null
     },
     {
-      "title": "canaone-ca/canada-one: Explore nine mini apps for life in Canada, with English and Russian guides to transit, weather and local services.",
-      "url": "https://github.com/canaone-ca/canada-one",
+      "title": "NarYuki/Droidmony: HarmonyOS as an ordinary app on arm64 Android phones: no VM, no root",
+      "url": "https://github.com/NarYuki/Droidmony",
       "source": "github",
-      "score": 1956,
-      "author": "canaone-ca",
+      "score": 1980,
+      "author": "NarYuki",
       "comments": null,
-      "published": "2026-12-24T10:10:00+00:00",
+      "published": "2026-12-28T08:05:24+00:00",
       "discussion_url": null,
-      "image_url": "https://opengraph.githubassets.com/1/canaone-ca/canada-one"
+      "image_url": "https://opengraph.githubassets.com/1/NarYuki/Droidmony"
     },
     {
       "title": "One of the most critical Windows vulnerabilities ever keeps getting hammered",
@@ -299,26 +299,26 @@
       "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2023/09/code-vulnerability-security-1000x648.jpg"
     },
     {
-      "title": "ChatGPT is not your friend",
-      "url": "http://schwitzsplinters.blogspot.com/2026/05/chatgpt-is-not-your-friend-guest-post.html",
+      "title": "The Usefulness of Useless Knowledge",
+      "url": "https://www.ias.edu/ideas/usefulness-useless-knowledge",
       "source": "hackernews",
-      "score": 47,
-      "author": "ykgoon",
-      "comments": 20,
-      "published": "2026-12-30T01:09:28+00:00",
-      "discussion_url": "https://news.ycombinator.com/item?id=51112813",
-      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgEr_mzAG05w8IN7WwKZK0VHYC1hgiG6YBBGtbvYixbTUpYYOikJwIUL6u75_Bg5iboaZV_cIA9SN9FX_luQsh5ACGIhJugDlQCn-KgCqsU7jqGrbiD8b71SkR2PedzIrVOk6y81KRWSCi-RC_frnP_c-tMojZxGlaUcGqwmGsizTWaKWAyZScK5w/w1200-h630-p-k-no-nu/Klee-260508.jpg"
+      "score": 14,
+      "author": "ferryth",
+      "comments": 3,
+      "published": "2026-12-28T17:44:53+00:00",
+      "discussion_url": "https://news.ycombinator.com/item?id=51091116",
+      "image_url": null
     },
     {
-      "title": "brocketdesign/cat-cursor: Your Mac's pointer, replaced by an animated cat (or fox, or bunny). Make your own style.",
-      "url": "https://github.com/brocketdesign/cat-cursor",
+      "title": "canaone-ca/canada-one: Explore nine mini apps for life in Canada, with English and Russian guides to transit, weather and local services.",
+      "url": "https://github.com/canaone-ca/canada-one",
       "source": "github",
-      "score": 1651,
-      "author": "brocketdesign",
+      "score": 1955,
+      "author": "canaone-ca",
       "comments": null,
-      "published": "2026-12-25T02:53:11+00:00",
+      "published": "2026-12-24T10:10:00+00:00",
       "discussion_url": null,
-      "image_url": "https://opengraph.githubassets.com/1/brocketdesign/cat-cursor"
+      "image_url": "https://opengraph.githubassets.com/1/canaone-ca/canada-one"
     },
     {
       "title": "VMware now requires “entitlement-verified logins” to access support articles",
